@@ -467,6 +467,33 @@ html,body{background-color:var(--cream)}
 .wk-melding.fout{color:#B4584A;display:block}
 .wk-melding.ok{color:#1D9E75;display:block}
 .wk-later{background:none;border:none;color:var(--text-muted);font:inherit;font-size:0.8rem;text-decoration:underline;cursor:pointer;margin:0.7rem auto 0;display:block}
+
+/* ── GEVOEL v2 (07/12/2026): schalen, doel, The Edge, avondcheck, beweegprofiel ── */
+.helder-balk{display:flex;align-items:center;gap:0.3rem;margin:0.2rem 0 1rem}
+.helder-balk i{width:9px;height:9px;border-radius:50%;background:rgba(26,45,90,0.12);transition:background 0.25s}
+.helder-balk i.aan{background:#C9A84C}
+.helder-balk span{font-size:0.72rem;color:var(--text-muted);margin-left:0.45rem}
+.schaal{display:flex;justify-content:space-between;gap:0.3rem;margin:0.35rem 0 0.2rem}
+.schaal button{flex:1;height:2.3rem;border-radius:10px;border:1.5px solid rgba(26,45,90,0.18);background:var(--cream);color:var(--text-mid);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.15s;padding:0}
+.schaal button.actief{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.schaal.s11 button{height:2rem;font-size:0.72rem;border-radius:8px}
+.schaal-as{display:flex;justify-content:space-between;font-size:0.7rem;color:var(--text-muted)}
+.schaal-woord{font-size:0.8rem;color:var(--navy);margin-top:0.35rem;min-height:1.1rem;line-height:1.4}
+.schaal-woord b{font-weight:700}
+.extra-rij{display:none;margin-top:0.5rem}
+.extra-rij.open{display:block}
+.doel-rij .chip{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;border-radius:12px;width:100%}
+.doel-rij .chip.actief,.doel-rij .chip.actief:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.doel-rij .chip small{font-weight:400;font-size:0.72rem;opacity:0.8;margin-top:0.1rem}
+details.meer-vertellen{margin-top:0.4rem;border-top:1px solid var(--border);padding-top:0.7rem}
+details.meer-vertellen>summary{cursor:pointer;font-size:0.86rem;font-weight:600;color:var(--navy);margin-bottom:0.8rem;list-style:none}
+details.meer-vertellen>summary::after{content:' \203A';color:#C9A84C}
+.doel-zin{margin-top:0.8rem;padding-top:0.75rem;border-top:1px solid rgba(26,45,90,0.08);font-size:0.86rem;color:var(--navy);line-height:1.55;text-align:left;display:none}
+.doel-zin .dz-label{font-family:'DM Mono',monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9A84C;margin-bottom:0.25rem}
+.doel-zin .dz-mix{margin-top:0.35rem;color:var(--text-mid);font-size:0.8rem}
+.edge-kaart{border:1.5px solid #C9A84C}
+.edge-zin{font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:300;color:var(--navy);line-height:1.5;margin:0.3rem 0 0.7rem}
+.avondcheck-kaart .vraag{margin-bottom:0.8rem}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="HRMNY"><meta name="color-scheme" content="only light"><meta name="supported-color-schemes" content="light"><meta name="theme-color" content="#1A2D5A"><link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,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">
 </head>
@@ -597,6 +624,7 @@ html,body{background-color:var(--cream)}
         <div class="undercurrent" id="undercurrent" tabindex="0">The Undercurrent</div>
         <div class="fase-label" id="fase-label"></div>
         <div class="dagzin" id="dagzin"></div>
+        <div class="doel-zin" id="doel-zin"></div>
         <button class="causa-link" id="causa-link" type="button" style="display:none" onclick="openCausaVandaag()"></button>
         <button class="verklaring-knop" type="button" onclick="toonLiber()">Alle verklaringen bekijken &rsaquo;</button>
         <button class="waarom-btn" id="waarom-btn" onclick="toggleWaarom()" style="display:none">Het verhaal erachter</button>
@@ -619,7 +647,10 @@ html,body{background-color:var(--cream)}
       <button class="gevoel-kaart" id="rapport-knop" onclick="toonFormulier()"></button>
 
       <div class="kaart quarter-kaart" id="quarter-kaart" style="display:none"></div>
+      <div class="kaart edge-kaart" id="edge-kaart" style="display:none"></div>
       <div class="kaart" id="training-fb" style="display:none"></div>
+      <div class="kaart avondcheck-kaart" id="avondcheck-kaart" style="display:none"></div>
+      <div class="kaart" id="profiel-check" style="display:none"></div>
 
       <div class="nav-btns">
         <button class="nav-btn" onclick="toonLaag(2)">Jouw nacht <span class="pijl">&rsaquo;</span></button>
@@ -722,34 +753,46 @@ html,body{background-color:var(--cream)}
     <div class="kaart">
       <button class="terug-knop" onclick="terugVanFormulier()">&lsaquo; Terug</button>
       <div class="form-titel" style="font-size:1.1rem">Hoe gaat het met jou?</div>
-      <div class="form-sub">Tik aan wat klopt. Alles is vrijblijvend, één tik is al genoeg. Wat jij voelt, telt voor HRMNY even zwaar als wat er gemeten wordt.</div>
-      <div class="vraag"><div class="vraag-titel">Hoe voel je je?</div>
-        <div class="chip-rij" data-vraag="gevoel">
-          <button class="chip" type="button" data-w="leeg">Leeg</button><button class="chip" type="button" data-w="moe">Moe</button><button class="chip" type="button" data-w="oke">Oké</button><button class="chip" type="button" data-w="goed">Goed</button><button class="chip" type="button" data-w="fris">Fris</button>
+      <div class="form-sub">Eén tik is genoeg. Elke extra tik maakt je beeld scherper. Wat jij voelt, telt voor HRMNY even zwaar als wat er gemeten wordt.</div>
+      <div class="helder-balk" id="helder-balk"><i></i><i></i><i></i><i></i><i></i><span id="helder-tekst"></span></div>
+      <div class="vraag"><div class="vraag-titel">Energie in je lichaam</div><div class="schaal" data-schaal="energie"></div></div>
+      <div class="vraag"><div class="vraag-titel">Je hoofd</div><div class="schaal" data-schaal="helder"></div></div>
+      <div class="vraag"><div class="vraag-titel">Rust vanbinnen</div><div class="schaal" data-schaal="rust"></div>
+        <div class="extra-rij" id="extra-rust"><div class="vraag-sub">Wat merk je? Meerdere mag.</div>
+        <div class="chip-rij" data-vraag="rust_extra" data-meer="1">
+          <button class="chip" type="button" data-w="prikkelbaar">Prikkelbaar</button><button class="chip" type="button" data-w="ongeduldig">Ongeduldig</button><button class="chip" type="button" data-w="piekeren">Piekeren</button><button class="chip" type="button" data-w="niet_stil">Hoofd valt niet stil</button>
+        </div></div></div>
+      <div class="vraag"><div class="vraag-titel">Je nacht, volgens jou</div><div class="schaal" data-schaal="nacht"></div>
+        <div class="extra-rij" id="extra-nacht"><div class="vraag-sub">Wat speelde er? Meerdere mag.</div>
+        <div class="chip-rij" data-vraag="nacht_extra" data-meer="1">
+          <button class="chip" type="button" data-w="lang_wakker">Lang wakker gelegen</button><button class="chip" type="button" data-w="vaak_wakker">Vaak wakker</button><button class="chip" type="button" data-w="vroeg_wakker">Te vroeg wakker</button><button class="chip" type="button" data-w="onrustig">Onrustig geslapen</button><button class="chip" type="button" data-w="te_kort">Te kort</button>
+        </div></div></div>
+      <div class="vraag"><div class="vraag-titel">Waar wil je vandaag naartoe?</div><div class="vraag-sub">Je doel verandert je richting niet. Het kleurt wel het advies.</div>
+        <div class="chip-rij doel-rij" data-vraag="doel">
+          <button class="chip" type="button" data-w="rust">Volledige rust<small>Vandaag laat ik alles liggen.</small></button>
+          <button class="chip" type="button" data-w="herstel">Actief herstel<small>Bewegen om te herstellen: wandelen, rustig fietsen, mobiliteit.</small></button>
+          <button class="chip" type="button" data-w="gewoon">Gewoon bewegen<small>Mijn normale ritme.</small></button>
+          <button class="chip" type="button" data-w="opbouwen">Opbouwen<small>Ik wil vandaag iets meer doen dan anders.</small></button>
+          <button class="chip" type="button" data-w="grens">Naar mijn grens<small>Ik kies bewust voor een zware dag.</small></button>
         </div></div>
-      <div class="vraag"><div class="vraag-titel">Hoe sliep je, volgens jou?</div>
-        <div class="chip-rij" data-vraag="slaap_gevoel">
-          <button class="chip" type="button" data-w="slecht">Slecht</button><button class="chip" type="button" data-w="onrustig">Onrustig</button><button class="chip" type="button" data-w="oke">Oké</button><button class="chip" type="button" data-w="goed">Goed</button><button class="chip" type="button" data-w="diep">Diep</button>
+      <details class="meer-vertellen" id="meer-vertellen"><summary>Meer vertellen</summary>
+      <div class="vraag"><div class="vraag-titel">Je lichaam, als er iets is</div><div class="vraag-sub">Meerdere mag.</div>
+        <div class="chip-rij" data-vraag="klachten" data-meer="1">
+          <button class="chip" type="button" data-w="zware_benen">Zware benen</button><button class="chip" type="button" data-w="stijf">Stijf</button><button class="chip" type="button" data-w="spierpijn">Spierpijn</button><button class="chip" type="button" data-w="pijn">Pijn of blessure</button><button class="chip" type="button" data-w="grieperig">Grieperig</button>
         </div></div>
-      <div class="vraag"><div class="vraag-titel">Je hoofd</div>
-        <div class="chip-rij" data-vraag="hoofd">
-          <button class="chip" type="button" data-w="wazig">Wazig</button><button class="chip" type="button" data-w="druk">Druk</button><button class="chip" type="button" data-w="rustig">Rustig</button><button class="chip" type="button" data-w="helder">Helder</button>
+      <div class="vraag"><div class="vraag-titel">Gisteren was zwaar voor...</div>
+        <div class="chip-rij" data-vraag="gisteren_zwaar">
+          <button class="chip" type="button" data-w="lichaam">Mijn lichaam</button><button class="chip" type="button" data-w="hoofd">Mijn hoofd</button><button class="chip" type="button" data-w="allebei">Allebei</button><button class="chip" type="button" data-w="geen">Geen van beide</button>
         </div></div>
-      <div class="vraag"><div class="vraag-titel">Je lichaam</div><div class="vraag-sub">Meerdere mag.</div>
-        <div class="chip-rij" data-vraag="lichaam" data-meer="1">
-          <button class="chip" type="button" data-w="zwaar">Zwaar</button><button class="chip" type="button" data-w="stijf">Stijf</button><button class="chip" type="button" data-w="spierpijn">Spierpijn</button><button class="chip" type="button" data-w="pijn">Pijn of blessure</button><button class="chip" type="button" data-w="licht">Licht</button><button class="chip" type="button" data-w="sterk">Sterk</button>
-        </div></div>
-      <div class="vraag"><div class="vraag-titel">Zin om te bewegen</div>
-        <div class="chip-rij" data-vraag="beweegzin">
-          <button class="chip" type="button" data-w="geen">Geen</button><button class="chip" type="button" data-w="weinig">Weinig</button><button class="chip" type="button" data-w="gewoon">Gewoon</button><button class="chip" type="button" data-w="veel">Veel</button>
-        </div></div>
-      <div class="vraag"><div class="vraag-titel">Wat speelde er gisteren?</div><div class="vraag-sub">Meerdere mag.</div>
-        <div class="chip-rij" data-vraag="gisteren" data-meer="1">
-          <button class="chip" type="button" data-w="zware_training">Zware training</button><button class="chip" type="button" data-w="zwaar">Zware dag</button><button class="chip" type="button" data-w="rustig">Rustige dag</button><button class="chip" type="button" data-w="topdag">Topdag</button><button class="chip" type="button" data-w="stress">Veel stress</button><button class="chip" type="button" data-w="alcohol">Alcohol</button><button class="chip" type="button" data-w="laat_eten">Laat gegeten</button><button class="chip" type="button" data-w="cafeine">Koffie na 14u</button><button class="chip" type="button" data-w="scherm">Lang op een scherm 's avonds</button><button class="chip" type="button" data-w="laat">Laat opgebleven</button><button class="chip" type="button" data-w="buiten">Veel buiten</button><button class="chip" type="button" data-w="ziek">Niet lekker</button><button class="chip" type="button" data-w="reizen">Reizen</button>
+      <div class="vraag"><div class="vraag-titel">Wat speelde er nog mee?</div><div class="vraag-sub">Meerdere mag.</div>
+        <div class="chip-rij" data-vraag="mee" data-meer="1">
+          <button class="chip" type="button" data-w="twee_trainingen">Twee of meer trainingen</button><button class="chip" type="button" data-w="alcohol">Alcohol</button><button class="chip" type="button" data-w="laat_eten">Laat gegeten</button><button class="chip" type="button" data-w="cafeine">Koffie na 14u</button><button class="chip" type="button" data-w="scherm">Scherm 's avonds</button><button class="chip" type="button" data-w="laat">Laat naar bed</button><button class="chip" type="button" data-w="buiten">Veel buiten</button><button class="chip" type="button" data-w="reizen">Op reis</button>
         </div>
         <div class="hint" id="ctx-hint"></div></div>
       <div class="vraag"><div class="vraag-titel">Nog iets kwijt?</div><div class="vraag-sub">Eén zin is genoeg. Mag leeg.</div>
         <textarea class="notitie" id="inp-notitie" maxlength="280" placeholder="bv. drukke week, slecht geslapen door de kinderen"></textarea></div>
+      </details>
+      <div class="hint" id="tegenspraak-hint" style="font-style:normal"></div>
       <details class="horloge"><summary>Waarden zelf aanvullen (komt normaal vanzelf binnen)</summary>
       <div class="fields-2">
         <div class="field"><label>HRV <small>ms</small></label><input id="inp-hrv" type="number" inputmode="numeric" placeholder="overslaan" min="10" max="200"></div>
@@ -893,6 +936,9 @@ html,body{background-color:var(--cream)}
       </div>
       <button class="liber-knop" type="button" onclick="toonLiber()"><div><b>Verklaringen</b><span id="pv-liber">Alle kaarten</span></div><div style="color:#C9A84C;font-size:1.2rem">&rsaquo;</div></button>
       <div class="profiel-rij"><label for="pv-avondzin" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-avondzin" onchange="zetAvondzin(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">The Vesper</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Je avondzin rond je slaapuur. Eén zin over The Quarter, het kwartier voor je gewone bedtijd, als je de app &#39;s avonds opent.</span></span></label></div>
+      <button class="nav-btn" type="button" onclick="startRondleiding(true)" style="margin:0.4rem 0 0.2rem">Rondleiding opnieuw bekijken <span class="pijl">&rsaquo;</span></button>
+      <div class="profiel-rij"><label for="pv-avondcheck" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-avondcheck" onchange="zetAvondcheck(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">Avondcheck</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Vanaf 18u twee korte schalen: energie en rust. Vangt wat pas later op de dag komt. Telt mee voor morgen.</span></span></label></div>
+      <div class="profiel-rij" style="flex-direction:column;align-items:stretch"><div class="profiel-rij-label" style="margin-bottom:0.3rem">Zo beweeg jij</div><div style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;margin-bottom:0.5rem" id="pv-beweging"></div><div class="chip-rij" id="pv-families"></div><div class="hint zichtbaar" style="font-style:normal;color:var(--text-muted)" id="pv-beweging-hint"></div></div>
       <div class="profiel-rij"><label for="pv-runlens" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-runlens" onchange="zetRunLens(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">HRMNY voor lopers</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Vertaalt je richting van vandaag naar één loopkeuze: rust, korter, hetzelfde, langer of sneller. Geen schema, nooit twee tegelijk.</span></span></label></div>
       <button class="btn-zacht" style="margin-top:0.8rem" onclick="vernieuwRichting()">Richting opnieuw ophalen</button>
       <details class="klein"><summary>Meer opties</summary>
@@ -1072,6 +1118,7 @@ function toonDashboard(){
   renderEventStatus();
   renderQuarter();
   renderTrainingFb();
+  try{renderDoel();renderEdge();renderAvondcheck();renderProfielCheck();}catch(e){}
 }
 
 /* ── RICHTING TONEN (enige bron: de pipeline) ── */
@@ -1350,7 +1397,8 @@ var CTX_HINTS={
   laat_eten:'Laat eten houdt je lichaam ook in de nacht bezig. HRMNY neemt het mee.',
   cafeine:'Koffie in de namiddag kan Night Work lichter maken. HRMNY neemt het mee.',
   scherm:'Licht van een scherm stelt je slaap soms uit. HRMNY neemt het mee.',
-  buiten:'Daglicht helpt The Rhythm. HRMNY noteert het.'
+  buiten:'Daglicht helpt The Rhythm. HRMNY noteert het.',
+  twee_trainingen:'Twee trainingen op een dag tellen zwaarder dan je horloge denkt. HRMNY neemt het mee.'
 };
 var LABELS={};
 var ANTW={};
@@ -1368,7 +1416,8 @@ function initVragen(){
           rij.querySelectorAll('.chip').forEach(function(x){x.classList.remove('actief');});
           if(aan){b.classList.add('actief');ANTW[vraag]=w;}else delete ANTW[vraag];
         }
-        if(vraag==='gisteren'){var h=document.getElementById('ctx-hint');if(aan&&CTX_HINTS[w]){h.innerHTML='';h.textContent=CTX_HINTS[w];voegTooltipsToe(h);h.classList.add('zichtbaar');}else h.classList.remove('zichtbaar');}
+        werkFormBij();
+        if(vraag==='mee'){var h=document.getElementById('ctx-hint');if(aan&&CTX_HINTS[w]){h.innerHTML='';h.textContent=CTX_HINTS[w];voegTooltipsToe(h);h.classList.add('zichtbaar');}else h.classList.remove('zichtbaar');}
       };
     });
   });
@@ -1380,12 +1429,14 @@ function terugVanFormulier(){toonDashboard();toonLaag(TERUG_LAAG);}
 function toonFormulier(){
   TERUG_LAAG=huidigeLaag();
   ANTW={};var opgeslagen=gevoelVandaag()||{};
-  Object.keys(opgeslagen).forEach(function(k){if(k!=='notitie')ANTW[k]=opgeslagen[k];});
+  var v2=naarV2(opgeslagen);Object.keys(v2).forEach(function(k){ANTW[k]=v2[k];});
   document.querySelectorAll('#s-formulier .chip-rij[data-vraag]').forEach(function(rij){
     var v=ANTW[rij.getAttribute('data-vraag')];
     rij.querySelectorAll('.chip').forEach(function(b){var w=b.getAttribute('data-w');b.classList.toggle('actief',Array.isArray(v)?v.indexOf(w)>=0:v===w);});
   });
   document.getElementById('inp-notitie').value=opgeslagen.notitie||'';
+  tekenSchalen();werkFormBij();
+  var mv=document.getElementById('meer-vertellen');if(mv)mv.open=!!(ANTW.klachten&&ANTW.klachten.length||ANTW.gisteren_zwaar||ANTW.mee&&ANTW.mee.length||opgeslagen.notitie);
   document.querySelectorAll('#s-formulier input[type=number]').forEach(function(i){var k=i.id.replace('inp-','');var x=lees('hrmny_'+k+'_'+vandaagStr());i.value=x!==null?x:'';});
   document.getElementById('ctx-hint').classList.remove('zichtbaar');
   document.getElementById('form-melding').style.display='none';
@@ -1408,8 +1459,8 @@ function versturen(){
   /* Horlogewaarden van vandaag meesturen, zodat het nieuwe dagrecord volledig is */
   Object.keys(w).forEach(function(k){if(w[k]===null){var x=waarde(k,vandaag);if(x!==null)w[k]=x;}});
   var notitie=(document.getElementById('inp-notitie').value||'').trim();
-  var subj=JSON.parse(JSON.stringify(ANTW));if(notitie)subj.notitie=notitie;
-  var ietsIngevuld=Object.keys(subj).some(function(k){return Array.isArray(subj[k])?subj[k].length>0:!!subj[k];})||Object.keys(grenzen).some(function(k){return getal('inp-'+k,grenzen[k][0],grenzen[k][1])!==null;});
+  var subj=bouwSubj(ANTW);if(notitie)subj.notitie=notitie;
+  var ietsIngevuld=Object.keys(ANTW).some(function(k){return Array.isArray(ANTW[k])?ANTW[k].length>0:!!ANTW[k];})||!!notitie||Object.keys(grenzen).some(function(k){return getal('inp-'+k,grenzen[k][0],grenzen[k][1])!==null;});
   if(!ietsIngevuld){var mm=document.getElementById('form-melding');mm.style.display='block';mm.textContent='Je hebt nog niets aangeduid. Er is niets verstuurd.';return;}
   schrijf('hrmny_subj_'+vandaag,JSON.stringify(subj));
   schrijf('hrmny_rapport_datum',vandaag);
@@ -1423,7 +1474,7 @@ function versturen(){
     hrv_night:leeg(gr.night),hrv_ruw:leeg(w.hrv),hrv_basis:gr.basis,rhr_night:leeg(w.rhr),resting_hr:leeg(w.rhr),breath_rate:leeg(w.adem),
     sleep_score:leeg(w.slaap),body_battery:leeg(w.bb),stress_score:leeg(w.stress),
     slaap_start:leeg(lees('hrmny_inslaap_'+vandaag)),wakker:leeg(lees('hrmny_wektijd_'+vandaag)),slaap_duur_min:leeg(lees('hrmny_slaapduur_'+vandaag)),slaap_start_min:(function(){var _m=naarMin(lees('hrmny_inslaap_'+vandaag));return _m===null?'':_m;})(),
-    gevoel:subj.gevoel||'',subjectief:JSON.stringify(subj),notitie:notitie,agenda:JSON.stringify(agendaVoorPipeline()),
+    gevoel:subj.gevoel||'',subjectief:JSON.stringify(subj),doel:subj.doel||'',beweging:subj.beweging?JSON.stringify(subj.beweging):'',notitie:notitie,agenda:JSON.stringify(agendaVoorPipeline()),
     modus:huidigeModus(),profiel:profielVoorPipeline(),datum:vandaag,trigger:'mati_v2'
   });
   var k=document.getElementById('verstuur-knop');k.disabled=true;k.textContent='Bewaard';
@@ -1431,6 +1482,7 @@ function versturen(){
   setTimeout(function(){terugVanFormulier();setTimeout(haalRichtingOp,8000);},1100);
 }
 function samenvattingGevoel(subj){
+  if(subj&&subj.v===2)return samenvattingV2(subj);
   var delen=[];
   ['gevoel','slaap_gevoel','hoofd','beweegzin'].forEach(function(v){if(subj[v])delen.push(LABELS[v+':'+subj[v]]);});
   (subj.lichaam||[]).forEach(function(x){delen.push(LABELS['lichaam:'+x]);});
@@ -1786,6 +1838,8 @@ function vulAnchor(){
 function toonProfiel(){
   var az=document.getElementById('pv-avondzin');if(az)az.checked=avondzinAan();
   var rl=document.getElementById('pv-runlens');if(rl)rl.checked=runLensAan();
+  var ac=document.getElementById('pv-avondcheck');if(ac)ac.checked=avondcheckAan();
+  try{tekenBewegingInstelling();}catch(e){}
   document.getElementById('pv-naam').textContent=lees('hrmny_naam')||'·';
   document.getElementById('pv-wearable').textContent=lees('hrmny_wearable')||'·';
   var s=lees('hrmny_startdatum');
@@ -2094,7 +2148,7 @@ function bewaarExtras(json,dag){
     if(json.quarter!==undefined||json.anker!==undefined)schrijf('hrmny_quarter',JSON.stringify({dag:dag,quarter:json.quarter||'',anker:json.anker||''}));
     if(json.aansporen!==undefined)schrijf('hrmny_aansporen',JSON.stringify({dag:dag,w:json.aansporen||''}));
     var act=json.activiteiten;if(typeof act==='string'){try{act=JSON.parse(act);}catch(e){act=[];}}
-    if(Array.isArray(act)&&act.length)schrijf('hrmny_activiteiten',JSON.stringify(act));
+    if(Array.isArray(act)&&act.length){schrijf('hrmny_activiteiten',JSON.stringify(act));bewaarActHist(act);}
     if(V_ACT&&json.activiteiten!==undefined){var gd=new Date(dag+'T12:00:00');gd.setDate(gd.getDate()-1);var gs=datumStr(gd),tot=0;(Array.isArray(act)?act:[]).forEach(function(a){if(a&&a.datum===gs)tot+=(+a.duur_min||0);});if(!(parseFloat(lees('hrmny_train_'+gs))>0))schrijf('hrmny_train_'+gs,String(tot));}
   }catch(e){}
   renderQuarter();renderTrainingFb();
@@ -2128,22 +2182,22 @@ function renderQuarter(){
   }
   el.innerHTML=html;el.style.display=html?'block':'none';
 }
+var TFB_RPE=['Niets','Heel licht','Licht','Rustig','Wat stevig','Stevig','Stevig tot zwaar','Zwaar','Zwaar tot heel zwaar','Heel zwaar','Alles gegeven'];
 var TFB_VRAGEN=[
-  {k:'gevoel',v:'Hoe voelde het?',o:[['te_licht','Te licht'],['goed','Goed'],['zwaar','Zwaar maar haalbaar'],['te_zwaar','Te zwaar']]},
-  {k:'over',v:'Had je op het einde nog over?',o:[['niets','Niets meer'],['beetje','Een beetje'],['ruim','Ruim']]},
-  {k:'nog',v:'Wat had je nog kunnen doen?',o:[['niets','Niets'],['langer','Langer'],['harder','Harder'],['allebei','Allebei']]},
-  {k:'zin',v:'Zin om het opnieuw te doen?',o:[['ja','Ja, graag'],['gewoon','Gewoon'],['niet','Even niet']]}
+  {k:'hoofd',v:'Hoe zwaar voor je hoofd?',o:[['licht','Licht'],['gewoon','Gewoon'],['veel','Veel concentratie of spanning']]},
+  {k:'genoten',v:'Genoten?',o:[['ja','Ja'],['gewoon','Gewoon'],['niet','Niet echt']]}
 ];
-var TFB_SPORT={fietsen:'Fietsen',lopen:'Lopen',wandelen:'Wandelen',kracht:'Kracht',zwemmen:'Zwemmen',padel:'Padel',yoga:'Yoga of mobiliteit',andere:'Training'};
+var TFB_SPORT={fietsen:'Fietsen',lopen:'Lopen',wandelen:'Wandelen',kracht:'Kracht',zwemmen:'Zwemmen',padel:'Padel',spel:'Racket- of balsport',yoga:'Yoga',pilates:'Pilates',andere:'Training'};
 function trainingKandidaat(){
   var vandaag=vandaagStr(),g=new Date();g.setDate(g.getDate()-1);var gisteren=datumStr(g),uur=new Date().getHours();
   var lijst=[];
-  leesJSON('hrmny_activiteiten',[]).forEach(function(a){if(a&&a.datum)lijst.push({datum:a.datum,tekst:(TFB_SPORT[a.type]||'Training')+(a.duur_min?', '+a.duur_min+' min':''),bron:'wearable'});});
+  leesJSON('hrmny_activiteiten',[]).forEach(function(a,i){if(a&&a.datum){var t=sportVan(a);lijst.push({datum:a.datum,tekst:(TFB_SPORT[t]||'Training')+(a.duur_min?', '+a.duur_min+' min':''),bron:'wearable',duur:a.duur_min||'',sport:t,sleutel:a.datum+'_w'+i});}});
   [gisteren,vandaag].forEach(function(ds){
     if(ds===vandaag&&uur<17)return;
-    try{plannenOpDag(ds).trainingen.forEach(function(t){lijst.push({datum:ds,tekst:trainingTekst(t),bron:'agenda'});});}catch(e){}
+    try{plannenOpDag(ds).trainingen.forEach(function(t,i){lijst.push({datum:ds,tekst:trainingTekst(t),bron:'agenda',duur:{kort:40,middel:70,lang:130,heel_lang:200}[t.duur]||'',sport:t.sport,sleutel:ds+'_a'+i});});}catch(e){}
   });
-  lijst=lijst.filter(function(x){return (x.datum===vandaag||x.datum===gisteren)&&!lees('hrmny_fb_'+x.datum);});
+  lijst=lijst.filter(function(x){return (x.datum===vandaag||x.datum===gisteren)&&!lees('hrmny_fb_'+x.sleutel)&&!lees('hrmny_fb_'+x.datum);});
+  if(lijst.some(function(x){return x.bron==='wearable';}))lijst=lijst.filter(function(x){return x.bron==='wearable'||!lijst.some(function(y){return y.bron==='wearable'&&y.datum===x.datum;});});
   lijst.sort(function(a,b){return a.datum<b.datum?1:-1;});
   return lijst[0]||null;
 }
@@ -2155,6 +2209,7 @@ function renderTrainingFb(){
   TFB_ANTW={};
   var wanneer=k.datum===vandaagStr()?'Vandaag':'Gisteren';
   var h='<div class="label-mono">Na je training</div><div class="tfb-titel">'+wanneer+': '+k.tekst+'. Hoe was het?</div>';
+  h+='<div class="tfb-vraag">Hoe zwaar was het, alles samen?</div><div class="schaal s11" id="tfb-rpe"></div><div class="schaal-as"><span>Niets</span><span>Alles gegeven</span></div><div class="schaal-woord" id="tfb-rpe-woord"></div>';
   TFB_VRAGEN.forEach(function(q){
     h+='<div class="tfb-vraag">'+q.v+'</div><div class="chip-rij" data-tfb="'+q.k+'">';
     q.o.forEach(function(o){h+='<button class="chip" type="button" data-w="'+o[0]+'">'+o[1]+'</button>';});
@@ -2162,17 +2217,20 @@ function renderTrainingFb(){
   });
   h+='<div class="tfb-acties"><button class="btn-zacht" type="button" id="tfb-bewaar">Bewaren</button><button class="link" type="button" id="tfb-skip">Overslaan</button></div>';
   el.innerHTML=h;el.style.display='block';
+  var rpeEl=document.getElementById('tfb-rpe');for(var ri=0;ri<=10;ri++){(function(n){var bt=document.createElement('button');bt.type='button';bt.textContent=n;bt.onclick=function(){TFB_ANTW.rpe=(TFB_ANTW.rpe===n)?undefined:n;rpeEl.querySelectorAll('button').forEach(function(x,j){x.classList.toggle('actief',j===TFB_ANTW.rpe);});document.getElementById('tfb-rpe-woord').innerHTML=TFB_ANTW.rpe===undefined?'':'<b>'+n+'</b> · '+TFB_RPE[n];};rpeEl.appendChild(bt);})(ri);}
   el.querySelectorAll('[data-tfb] .chip').forEach(function(c){c.onclick=function(){
     var rij=c.parentNode,v=rij.getAttribute('data-tfb'),w=c.getAttribute('data-w');
     TFB_ANTW[v]=(TFB_ANTW[v]===w)?'':w;
     rij.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('actief',x.getAttribute('data-w')===TFB_ANTW[v]);});
   };});
-  document.getElementById('tfb-skip').onclick=function(){schrijf('hrmny_fb_'+k.datum,'overgeslagen');renderTrainingFb();};
+  document.getElementById('tfb-skip').onclick=function(){schrijf('hrmny_fb_'+k.sleutel,'overgeslagen');renderTrainingFb();};
   document.getElementById('tfb-bewaar').onclick=function(){
-    var ingevuld=TFB_VRAGEN.some(function(q){return TFB_ANTW[q.k];});
+    var ingevuld=TFB_ANTW.rpe!==undefined||TFB_VRAGEN.some(function(q){return TFB_ANTW[q.k];});
     if(!ingevuld){el.querySelector('.tfb-acties').insertAdjacentHTML('beforeend','<span style="font-size:0.82rem;color:var(--text-muted)">Kies minstens één antwoord, of tik op Overslaan.</span>');return;}
-    var rec={user_id:gebruiker(),datum:k.datum,activiteit:k.tekst,gevoel:TFB_ANTW.gevoel||'',over:TFB_ANTW.over||'',nog:TFB_ANTW.nog||'',zin:TFB_ANTW.zin||'',bron:k.bron,trigger:'trainingsfeedback'};
-    schrijf('hrmny_fb_'+k.datum,JSON.stringify(rec));
+    var rpe=TFB_ANTW.rpe,duur=parseInt(k.duur)||'';
+    var rec={user_id:gebruiker(),datum:k.datum,activiteit:k.tekst,sport:k.sport||'',rpe:rpe===undefined?'':rpe,duur_min:duur,belasting:(rpe!==undefined&&duur)?rpe*duur:'',hoofd:TFB_ANTW.hoofd||'',genoten:TFB_ANTW.genoten||'',
+      gevoel:rpe===undefined?'':(rpe<=6?'goed':rpe<=8?'zwaar':'te_zwaar'),over:'',nog:'',zin:TFB_ANTW.genoten==='ja'?'ja':TFB_ANTW.genoten==='niet'?'niet':TFB_ANTW.genoten?'gewoon':'',bron:k.bron,trigger:'trainingsfeedback'};
+    schrijf('hrmny_fb_'+k.sleutel,JSON.stringify(rec));
     var rij=leesJSON('hrmny_fb_wachtrij',[]);rij.push(rec);schrijf('hrmny_fb_wachtrij',JSON.stringify(rij));
     verstuurFeedback();
     el.innerHTML='<div class="label-mono">Na je training</div><div class="tfb-dank" style="margin-top:0.4rem">Bedankt. Zo leert HRMNY wat jij aankunt.</div>';
@@ -2199,8 +2257,406 @@ document.addEventListener('click',function(e){
   document.querySelectorAll('.hrmny-term.open').forEach(function(el){if(!el.contains(e.target))el.classList.remove('open');});
 });
 
+/* ── GEVOEL v2 (07/12/2026) ──
+   Vier schalen (energie, hoofd, rust vanbinnen, nacht), een doel per dag, The Edge,
+   een avondcheck en het beweegprofiel. Zie HRMNY_Gevoel_v2_Voorstel_071226.
+   Het gevoel blijft een rem, nooit een gaspedaal (Deel 49). */
+var SCHALEN={
+  energie:[['Op','Alles kost moeite'],['Moe','Ik merk dat ik moe ben'],['Gewoon','Niets bijzonders'],['Fris','Opstaan ging vanzelf'],['Vol energie','Ik wil vooruit']],
+  helder:[['Mistig','Woorden komen niet'],['Traag','Denken kost meer dan anders'],['Gewoon','Niets bijzonders'],['Helder','Ik denk vlot'],['Scherp','Alles valt op zijn plaats']],
+  rust:[['Opgejaagd','Alles irriteert, ik kan niet stilzitten'],['Gespannen','Kort lontje, snel ongeduldig'],['Gewoon','Niets bijzonders'],['Rustig','Ik zit goed in mijn vel'],['Diep kalm','Niets kan me raken']],
+  nacht:[['Slecht','Nauwelijks geslapen'],['Matig','Ik voel dat het niet genoeg was'],['Gewoon','Niets bijzonders'],['Goed','Uitgerust wakker'],['Diep','Ik werd wakker als nieuw']]
+};
+var V2_SLEUTELS=['energie','helder','rust','nacht','rust_extra','nacht_extra','doel','klachten','gisteren_zwaar','mee'];
+var DOEL_LABELS={rust:'Volledige rust',herstel:'Actief herstel',gewoon:'Gewoon bewegen',opbouwen:'Opbouwen',grens:'Naar mijn grens'};
+
+function tekenSchaal(el,naam,antw,bijKlik){
+  el.innerHTML='';
+  SCHALEN[naam].forEach(function(w,i){
+    var b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label',w[0]);
+    b.classList.toggle('actief',antw[naam]===i+1);
+    b.onclick=function(){antw[naam]=(antw[naam]===i+1)?undefined:i+1;if(antw[naam]===undefined)delete antw[naam];tekenSchaal(el,naam,antw,bijKlik);if(bijKlik)bijKlik();};
+    el.appendChild(b);
+  });
+  var as=el.nextElementSibling;
+  if(!as||!as.classList.contains('schaal-as')){as=document.createElement('div');as.className='schaal-as';el.parentNode.insertBefore(as,el.nextSibling);
+    var wd=document.createElement('div');wd.className='schaal-woord';el.parentNode.insertBefore(wd,as.nextSibling);}
+  as.innerHTML='<span>'+SCHALEN[naam][0][0]+'</span><span>'+SCHALEN[naam][4][0]+'</span>';
+  var woord=as.nextElementSibling,v=antw[naam];
+  woord.innerHTML=v?'<b>'+SCHALEN[naam][v-1][0]+'</b> · '+SCHALEN[naam][v-1][1]:'';
+}
+function initSchalen(){tekenSchalen();}
+function tekenSchalen(){
+  document.querySelectorAll('#s-formulier .schaal[data-schaal]').forEach(function(el){tekenSchaal(el,el.getAttribute('data-schaal'),ANTW,werkFormBij);});
+}
+function werkFormBij(){
+  /* extra regels enkel tonen als ze ertoe doen */
+  var er=document.getElementById('extra-rust'),en=document.getElementById('extra-nacht');
+  if(er)er.classList.toggle('open',!!ANTW.rust&&ANTW.rust<=2);
+  if(en)en.classList.toggle('open',!!ANTW.nacht&&ANTW.nacht<=2);
+  if(!(ANTW.rust<=2))delete ANTW.rust_extra;
+  if(!(ANTW.nacht<=2))delete ANTW.nacht_extra;
+  document.querySelectorAll('#extra-rust .chip,#extra-nacht .chip').forEach(function(c){var v=ANTW[c.parentNode.getAttribute('data-vraag')];c.classList.toggle('actief',Array.isArray(v)&&v.indexOf(c.getAttribute('data-w'))>=0);});
+  /* helderheid: vijf stippen, één per beantwoorde vraag */
+  var n=['energie','helder','rust','nacht','doel'].filter(function(k){return !!ANTW[k];}).length;
+  if(n<5&&((ANTW.klachten&&ANTW.klachten.length)||ANTW.gisteren_zwaar||(ANTW.mee&&ANTW.mee.length)))n++;
+  document.querySelectorAll('#helder-balk i').forEach(function(x,i){x.classList.toggle('aan',i<n);});
+  var t=document.getElementById('helder-tekst');
+  if(t)t.textContent=n===0?'':n===1?'HRMNY hoort je.':n<4?'Je beeld wordt scherper.':n<5?'Bijna helder.':'Helder beeld. Dank je.';
+  /* één vangnet voor een echte tegenspraak */
+  var th=document.getElementById('tegenspraak-hint');
+  if(th){var kl=ANTW.klachten||[];
+    var tegen=(ANTW.energie===5&&(kl.indexOf('grieperig')>=0||kl.indexOf('pijn')>=0));
+    th.textContent=tegen?'Je voelt je vol energie, maar je duidt ook '+(kl.indexOf('grieperig')>=0?'grieperig':'pijn')+' aan. Dat kan. HRMNY luistert dan eerst naar het signaal dat afremt.':'';
+    th.classList.toggle('zichtbaar',tegen);}
+}
+/* Oude invoer (v1) omzetten zodat je ze kunt aanpassen */
+function naarV2(o){
+  if(!o)return {};
+  var u={};
+  if(o.v===2){V2_SLEUTELS.forEach(function(k){if(o[k]!==undefined)u[k]=o[k];});return u;}
+  var g={leeg:1,moe:2,oke:3,goed:4,fris:5}[o.gevoel];if(g)u.energie=g;
+  var sl={slecht:1,onrustig:2,oke:3,goed:4,diep:5}[o.slaap_gevoel];if(sl)u.nacht=sl;
+  var h={wazig:1,rustig:3,helder:4}[o.hoofd];if(h)u.helder=h;
+  var kl=(o.lichaam||[]).map(function(x){return x==='zwaar'?'zware_benen':x;}).filter(function(x){return ['zware_benen','stijf','spierpijn','pijn'].indexOf(x)>=0;});if(kl.length)u.klachten=kl;
+  return u;
+}
+/* v2 opslaan, met de oude sleutels erbij zodat de bestaande rem in Airtable blijft werken */
+function bouwSubj(a){
+  var s={v:2};V2_SLEUTELS.forEach(function(k){if(a[k]!==undefined&&!(Array.isArray(a[k])&&!a[k].length))s[k]=a[k];});
+  if(a.energie)s.gevoel=['leeg','moe','oke','goed','fris'][a.energie-1];
+  if(a.nacht)s.slaap_gevoel=['slecht','onrustig','oke','goed','diep'][a.nacht-1];
+  if(a.helder&&a.helder<=2)s.hoofd='wazig';
+  else if(a.rust&&a.rust<=2)s.hoofd='druk';
+  else if(a.helder>=4)s.hoofd='helder';
+  else if(a.rust>=4||a.helder===3)s.hoofd='rustig';
+  var kl=a.klachten||[],li=[];
+  kl.forEach(function(x){if(x==='zware_benen')li.push('zwaar');else if(x!=='grieperig')li.push(x);});
+  if(li.length)s.lichaam=li;
+  var gi=[];
+  if(a.gisteren_zwaar==='lichaam'||a.gisteren_zwaar==='allebei')gi.push('zware_training');
+  if(a.gisteren_zwaar==='hoofd'||a.gisteren_zwaar==='allebei')gi.push('stress');
+  if(a.gisteren_zwaar==='geen')gi.push('rustig');
+  (a.mee||[]).forEach(function(x){var m=x==='twee_trainingen'?'zware_training':x;if(gi.indexOf(m)<0)gi.push(m);});
+  if(kl.indexOf('grieperig')>=0)gi.push('ziek');
+  if(gi.length)s.gisteren=gi;
+  var av=leesJSON('hrmny_avond_'+dagenTerug(1),null);if(av)s.avond_gisteren=av;
+  var bp=beweegProfiel();if(bp)s.beweging={soort:bp.soort,families:bp.families,bewust:bp.bewust};
+  return s;
+}
+function samenvattingV2(s){
+  var d=[];
+  [['energie','Energie'],['helder','Hoofd'],['rust','Rust'],['nacht','Nacht']].forEach(function(k){if(s[k[0]])d.push(s[k[0]]===3?k[1]+' gewoon':SCHALEN[k[0]][s[k[0]]-1][0]);});
+  (s.rust_extra||[]).forEach(function(x){d.push(LABELS['rust_extra:'+x]);});
+  (s.klachten||[]).forEach(function(x){d.push(LABELS['klachten:'+x]);});
+  if(s.doel)d.push(DOEL_LABELS[s.doel]);
+  return d.filter(Boolean);
+}
+
+/* ── BEWEEGPROFIEL: Zo beweeg jij ── */
+var FAMILIES={duur:'Duur',kracht:'Kracht',spel:'Spel',bewust:'Bewust'};
+var FAMILIE_UITLEG={duur:'fietsen, lopen, zwemmen',kracht:'krachttraining',spel:'padel, tennis, ploegsport',bewust:'yoga, pilates, mobiliteit, ademwerk'};
+function sportVan(a){
+  var t=(a&&a.type)||'andere',n=((a&&a.naam)||'').toLowerCase();
+  if(t==='andere'||t==='yoga'){
+    if(/padel/.test(n))return 'padel';
+    if(/tennis|squash|badminton|pickleball|voetbal|hockey|basket|volley/.test(n))return 'spel';
+    if(/pilates/.test(n))return 'pilates';
+    if(/yoga|adem|mobili|stretch/.test(n))return 'yoga';
+  }
+  return t;
+}
+function familieVan(sport){
+  return {fietsen:'duur',lopen:'duur',zwemmen:'duur',kracht:'kracht',padel:'spel',spel:'spel',yoga:'bewust',pilates:'bewust'}[sport]||null;
+}
+function bewaarActHist(act){
+  var h=leesJSON('hrmny_act_hist',[]),grens=dagenTerug(35);
+  act.forEach(function(a){if(!a||!a.datum)return;var key=a.datum+'|'+(a.naam||'')+'|'+a.type+'|'+(a.duur_min||'');
+    if(!h.some(function(x){return x.k===key;}))h.push({k:key,datum:a.datum,sport:sportVan(a),duur:a.duur_min||0});});
+  h=h.filter(function(x){return x.datum>=grens;});
+  schrijf('hrmny_act_hist',JSON.stringify(h));
+}
+function beweegProfiel(){
+  var eigen=leesJSON('hrmny_beweging_eigen',null);
+  var h=leesJSON('hrmny_act_hist',[]),grens=dagenTerug(28),tel={duur:0,kracht:0,spel:0,bewust:0},sport={},dagenMetW={};
+  h.forEach(function(x){if(x.datum<grens)return;var f=familieVan(x.sport);dagenMetW[x.datum]=1;if(!f)return;tel[f]++;sport[x.sport]=(sport[x.sport]||0)+1;});
+  /* agenda vult aan op dagen zonder wearable-activiteit */
+  try{for(var i=1;i<=28;i++){var ds=dagenTerug(i);if(dagenMetW[ds])continue;plannenOpDag(ds).trainingen.forEach(function(t){var f=familieVan(t.sport);if(f){tel[f]++;sport[t.sport]=(sport[t.sport]||0)+1;}});}}catch(e){}
+  var tot=tel.duur+tel.kracht+tel.spel+tel.bewust;
+  var eerste=h.length?h.reduce(function(m,x){return x.datum<m?x.datum:m;},h[0].datum):null;
+  var weken=eerste?Math.max(1,Math.min(4,(new Date(vandaagStr())-new Date(eerste>grens?eerste:grens))/6048e5)):4;
+  var auto=null;
+  if(tot>=4){
+    var fam=Object.keys(tel).filter(function(f){return tel[f]>0;}).sort(function(a,b){return tel[b]-tel[a];});
+    var hoofd=fam[0],enkel=tel[hoofd]/tot>=0.7;
+    auto={soort:enkel?'enkelvoudig':'combinatie',families:enkel?[hoofd]:fam,bewust:tel.bewust>=weken,tel:tel,sporten:sport,weken:weken,eerste:eerste};
+  }
+  if(eigen&&eigen.families&&eigen.families.length){
+    return {soort:eigen.families.length===1?'enkelvoudig':'combinatie',families:eigen.families,bewust:eigen.families.indexOf('bewust')>=0||!!eigen.bewust,sporten:auto?auto.sporten:{},eigen:true,eerste:auto?auto.eerste:null};
+  }
+  return auto;
+}
+function profielZin(bp){
+  if(!bp)return '';
+  var namen={fietsen:'fietsen',lopen:'lopen',zwemmen:'zwemmen',kracht:'kracht',padel:'padel',spel:'racket- of balsport',yoga:'yoga',pilates:'pilates'};
+  var sp=Object.keys(bp.sporten||{}).sort(function(a,b){return bp.sporten[b]-bp.sporten[a];}).map(function(x){return namen[x];}).filter(Boolean);
+  if(!sp.length)sp=bp.families.map(function(f){return FAMILIE_UITLEG[f];});
+  var lijst=sp.length>1?sp.slice(0,-1).join(', ')+' en '+sp[sp.length-1]:sp[0];
+  return bp.soort==='enkelvoudig'?'Vooral '+lijst+'.':'Een mix: '+lijst+'.';
+}
+function meestGedaan(bp,kandidaten){
+  var s=(bp&&bp.sporten)||{};var r=kandidaten.filter(function(k){return s[k];}).sort(function(a,b){return s[b]-s[a];});return r[0]||null;
+}
+/* Wat past vandaag, uit wat jij zelf doet */
+function mixTip(richting,bp){
+  if(!bp)return '';
+  var f=bp.families,heeft=function(x){return f.indexOf(x)>=0;};
+  var dur=meestGedaan(bp,['fietsen','lopen','zwemmen']),bew=meestGedaan(bp,['yoga','pilates'])||'yoga';
+  var rustigDuur={fietsen:'een heel rustige rit',lopen:'een heel rustige loop',zwemmen:'rustig zwemmen'}[dur];
+  var opties=[];
+  if(richting==='flow'||richting==='build'){
+    if(heeft('spel'))opties.push(meestGedaan(bp,['padel','spel'])==='spel'?'een partij':'padel');
+    if(dur)opties.push(richting==='build'?'een stevige '+(dur==='fietsen'?'rit':dur==='lopen'?'loop':'zwemsessie'):(dur==='fietsen'?'een rit op gevoel':dur==='lopen'?'een loop op gevoel':'zwemmen'));
+    if(heeft('kracht'))opties.push('kracht');
+    if(heeft('bewust')&&f.length===1)opties.push(richting==='build'?'een langere of uitdagender '+bew+'sessie':'een volle '+bew+'sessie');
+  } else if(richting==='recovery'){
+    if(heeft('bewust'))opties.push(bew==='pilates'?'rustige pilates':'yin of rustige yoga','mobiliteit');
+    if(rustigDuur)opties.push(rustigDuur);
+    if(!opties.length)opties.push('wandelen');
+  } else if(richting==='cautela'){
+    opties.push('wandelen');if(heeft('bewust'))opties.push('ademwerk');
+  }
+  if(!opties.length)return '';
+  var t=opties.length>1?opties.slice(0,-1).join(', ')+' of '+opties[opties.length-1]:opties[0];
+  return 'Uit jouw mix past vandaag: '+t+'.';
+}
+
+/* ── DOEL TEGENOVER RICHTING ── */
+var DOEL_ZIN={
+  rust:{flow:'Je kiest voor rust op een dag met ruimte. Rust is ook training.',build:'Je kiest voor rust op een dag met ruimte. Rust is ook training.',recovery:'Rust past precies bij wat je lichaam vraagt.',cautela:'Rust past precies bij wat je lichaam vraagt.'},
+  herstel:{flow:'Actief herstel op een dag met ruimte. Hou het licht, zo bouw je mee.',build:'Actief herstel op een dag met ruimte. Hou het licht, zo bouw je mee.',recovery:'Actief herstel past. Wandelen of 30 tot 45 minuten heel rustig: praten moet kunnen.',cautela:'Hou het bij wandelen. Meer vraagt je lichaam vandaag niet.'},
+  gewoon:{flow:'Je normale ritme past vandaag.',build:'Je normale ritme past. Er is zelfs wat ruimte meer.',recovery:'Beweeg gerust, maar korter en rustiger dan gewoonlijk.',cautela:'Liever niet trainen vandaag. Een wandeling mag.'},
+  opbouwen:{flow:'Er is ruimte. Eén stap meer dan gewoonlijk mag.',build:'Er is ruimte om op te bouwen. Ga ervoor.',recovery:'Je lichaam vraagt vandaag iets anders dan opbouwen. Morgen is er meer ruimte.',cautela:'Er speelt iets. Opbouwen kan beter wachten tot je lichaam meer ruimte geeft.'},
+  grens:{flow:'Er is ruimte voor een zware dag.',build:'Er is ruimte voor een zware dag. Plan je terugweg erna.',recovery:'',cautela:''}
+};
+function renderDoel(){
+  var el=document.getElementById('doel-zin');if(!el)return;
+  var d=laatsteRichtingVandaag(),s=gevoelVandaag(),bp=beweegProfiel();
+  var r=d&&d.richting,doel=s&&s.v===2&&s.doel;
+  if(!r||!RICHTINGEN[r]){el.style.display='none';return;}
+  var h='';
+  if(doel&&DOEL_ZIN[doel]&&DOEL_ZIN[doel][r])h+='<div class="dz-label">Jouw doel: '+DOEL_LABELS[doel]+'</div><div>'+DOEL_ZIN[doel][r]+'</div>';
+  else if(doel==='grens')h+='<div class="dz-label">Jouw doel: '+DOEL_LABELS[doel]+'</div><div>Lees hieronder: The Edge.</div>';
+  if(bp&&bp.bewust&&r==='recovery'&&doel!=='grens')h+='<div class="dz-mix">Voel even waar je lichaam vandaag om rust vraagt.</div>';
+  var mt=(doel==='rust')?'':mixTip(r,bp);if(mt&&doel!=='grens')h+='<div class="dz-mix">'+mt+'</div>';
+  el.innerHTML=h;el.style.display=h?'block':'none';
+}
+
+/* ── THE EDGE: bewust naar je grens ── */
+function edgeData(){return leesJSON('hrmny_edge',null);}
+function renderEdge(){
+  var el=document.getElementById('edge-kaart');if(!el)return;
+  var d=laatsteRichtingVandaag(),s=gevoelVandaag(),r=d&&d.richting,vandaag=vandaagStr(),e=edgeData(),h='';
+  var lbl='<div class="label-mono" style="color:#C9A84C"><span class="hrmny-term" tabindex="0">The Edge<span class="hrmny-tooltip">Bewust naar je grens gaan, met een terugweg.</span></span></div>';
+  /* 1. vandaag is de afgesproken terugweg */
+  if(e&&e.terug===vandaag&&!(s&&s.doel==='grens')){
+    h=lbl+'<div class="edge-zin">Vandaag is je terugweg, zoals je afsprak.</div><div style="font-size:0.84rem;color:var(--text-mid);line-height:1.5">The Silence of actief herstel. Wat je de voorbije dagen gaf, bouwt je lichaam vandaag op.</div>';
+  }
+  /* 2. vandaag kies je je grens op een hersteldag */
+  else if(s&&s.v===2&&s.doel==='grens'&&(r==='recovery'||r==='cautela')){
+    var reeks=0;for(var i=0;i<4;i++){var sv=leesJSON('hrmny_subj_'+dagenTerug(i),null);if(sv&&sv.doel==='grens')reeks++;else break;}
+    var gr=[0,1,2].map(function(i){return parseFloat(lees('hrmny_ground_'+dagenTerug(i)));});
+    var zakt=!isNaN(gr[0])&&!isNaN(gr[1])&&!isNaN(gr[2])&&gr[0]<gr[1]&&gr[1]<gr[2];
+    var eerlijk=r==='cautela'?'Eerlijk: je lichaam geeft vandaag een duidelijk signaal om het niet te doen. De keuze blijft bij jou.':'Je lichaam is nog aan het herstellen. Jij kiest er bewust voor om toch te gaan. Dat mag.';
+    h=lbl+'<div class="edge-zin">'+eerlijk+'</div>';
+    /* één keer per reeks spiegelen (die dag blijft het staan), daarna niet meer tot de reeks stopt */
+    var reeksStart=dagenTerug(reeks-1),sp=leesJSON('hrmny_edge_spiegel',null);
+    if(reeks>=3&&zakt&&(!sp||sp.reeks!==reeksStart||sp.dag===vandaag)){
+      h+='<div style="font-size:0.84rem;color:var(--navy);line-height:1.5;margin-bottom:0.6rem">'+reeks+' dagen op rij naar je grens, en je Ground zakt elke dag verder. Je weet wat dat betekent.</div>';
+      schrijf('hrmny_edge_spiegel',JSON.stringify({reeks:reeksStart,dag:vandaag}));
+    }
+    if(e&&e.start===vandaag&&e.terug!==undefined){
+      h+='<div style="font-size:0.84rem;color:var(--text-mid)">'+(e.terug?'Je terugweg: '+new Date(e.terug+'T12:00:00').toLocaleDateString('nl-BE',{weekday:'long'})+'.':'Je ziet wel. HRMNY kijkt mee.')+'</div>';
+    } else {
+      h+='<div class="tfb-vraag">Wanneer plan je je terugweg?</div><div class="chip-rij" id="edge-keuze"><button class="chip" type="button" data-d="1">Morgen</button><button class="chip" type="button" data-d="2">Overmorgen</button><button class="chip" type="button" data-d="0">Ik zie wel</button></div>';
+    }
+  }
+  el.innerHTML=h;el.style.display=h?'block':'none';
+  el.querySelectorAll('#edge-keuze .chip').forEach(function(c){c.onclick=function(){
+    var n=parseInt(c.getAttribute('data-d')),t='';if(n){var dd=new Date();dd.setDate(dd.getDate()+n);t=datumStr(dd);}
+    schrijf('hrmny_edge',JSON.stringify({start:vandaagStr(),terug:t}));renderEdge();
+  };});
+}
+
+/* ── AVONDCHECK (vanaf 18u, telt mee voor morgen) ── */
+function avondcheckAan(){var v=lees('hrmny_avondcheck');if(v)return v==='aan';var m=huidigeModus();return m==='Sportief'||m==='Peak';}
+function zetAvondcheck(aan){schrijf('hrmny_avondcheck',aan?'aan':'uit');renderAvondcheck();}
+var AVOND_ANTW={};
+function renderAvondcheck(){
+  var el=document.getElementById('avondcheck-kaart');if(!el)return;
+  var vandaag=vandaagStr(),uur=new Date().getHours(),bewaard=leesJSON('hrmny_avond_'+vandaag,null);
+  if(!avondcheckAan()||uur<18){el.style.display='none';return;}
+  if(bewaard){el.innerHTML='<div class="label-mono">Avondcheck</div><div class="tfb-dank" style="margin-top:0.4rem">Bewaard. Dit telt mee voor je richting van morgen.</div>';el.style.display='block';return;}
+  AVOND_ANTW={};
+  el.innerHTML='<div class="label-mono">Avondcheck</div><div class="tfb-titel">Hoe eindigt je dag?</div>'+
+    '<div class="vraag"><div class="vraag-titel">Energie in je lichaam</div><div class="schaal" id="av-energie"></div></div>'+
+    '<div class="vraag"><div class="vraag-titel">Rust vanbinnen</div><div class="schaal" id="av-rust"></div></div>'+
+    '<div class="tfb-acties"><button class="btn-zacht" type="button" id="av-bewaar">Bewaren</button><button class="link" type="button" id="av-skip">Vandaag niet</button></div>';
+  tekenSchaal(document.getElementById('av-energie'),'energie',AVOND_ANTW);
+  tekenSchaal(document.getElementById('av-rust'),'rust',AVOND_ANTW);
+  document.getElementById('av-bewaar').onclick=function(){
+    if(!AVOND_ANTW.energie&&!AVOND_ANTW.rust)return;
+    schrijf('hrmny_avond_'+vandaag,JSON.stringify({energie:AVOND_ANTW.energie||'',rust:AVOND_ANTW.rust||''}));renderAvondcheck();
+  };
+  document.getElementById('av-skip').onclick=function(){schrijf('hrmny_avond_'+vandaag,JSON.stringify({overgeslagen:1}));el.style.display='none';};
+  el.style.display='block';
+}
+
+/* ── ZO BEWEEG JIJ: eenmalige check en instelling ── */
+function renderProfielCheck(){
+  var el=document.getElementById('profiel-check');if(!el)return;
+  var bp=beweegProfiel();
+  if(!bp||bp.eigen||lees('hrmny_beweging_bevestigd')||!bp.eerste||(new Date(vandaagStr())-new Date(bp.eerste))/864e5<21){el.style.display='none';return;}
+  el.innerHTML='<div class="label-mono">Zo beweeg jij</div><div class="tfb-titel">'+profielZin(bp)+(bp.bewust&&bp.soort!=='enkelvoudig'?' Met tijd voor jezelf ertussen.':'')+' Klopt dat?</div>'+
+    '<div class="tfb-acties"><button class="btn-zacht" type="button" id="pc-ja">Ja</button><button class="link" type="button" id="pc-aanpassen">Aanpassen</button></div>';
+  document.getElementById('pc-ja').onclick=function(){schrijf('hrmny_beweging_bevestigd',vandaagStr());el.innerHTML='<div class="label-mono">Zo beweeg jij</div><div class="tfb-dank" style="margin-top:0.4rem">Dank je. HRMNY spreekt voortaan over jouw sporten.</div>';setTimeout(function(){el.style.display='none';},3500);};
+  document.getElementById('pc-aanpassen').onclick=function(){schrijf('hrmny_beweging_bevestigd',vandaagStr());if(typeof toonProfiel==='function')toonProfiel();};
+  el.style.display='block';
+}
+function tekenBewegingInstelling(){
+  var t=document.getElementById('pv-beweging'),r=document.getElementById('pv-families'),hn=document.getElementById('pv-beweging-hint');if(!t||!r)return;
+  var bp=beweegProfiel(),eigen=leesJSON('hrmny_beweging_eigen',null);
+  t.textContent=bp?profielZin(bp)+(bp.eigen?' (zelf ingesteld)':' HRMNY leidt dit af uit je activiteiten van de laatste 4 weken.'):'HRMNY kent je sporten nog niet. Na een paar weken activiteiten verschijnt hier je profiel. Je kunt het ook zelf aanduiden.';
+  var act=bp?bp.families:[];
+  r.innerHTML='';
+  Object.keys(FAMILIES).forEach(function(f){var c=document.createElement('button');c.type='button';c.className='chip'+(act.indexOf(f)>=0?' actief':'');c.textContent=FAMILIES[f];c.title=FAMILIE_UITLEG[f];
+    c.onclick=function(){var cur=(leesJSON('hrmny_beweging_eigen',null)||{families:(bp?bp.families.slice():[])}).families;var i=cur.indexOf(f);if(i>=0)cur.splice(i,1);else cur.push(f);
+      if(cur.length)schrijf('hrmny_beweging_eigen',JSON.stringify({families:cur}));else wis('hrmny_beweging_eigen');tekenBewegingInstelling();};r.appendChild(c);});
+  hn.innerHTML=eigen?'<a href="#" id="pv-beweging-auto" style="color:var(--text-muted)">Terug naar automatisch</a>':'Duur: '+FAMILIE_UITLEG.duur+'. Spel: '+FAMILIE_UITLEG.spel+'. Bewust: '+FAMILIE_UITLEG.bewust+'.';
+  var au=document.getElementById('pv-beweging-auto');if(au)au.onclick=function(ev){ev.preventDefault();wis('hrmny_beweging_eigen');tekenBewegingInstelling();};
+}
+
+/* ── RONDLEIDING (07/12/2026): een rondleiding door de app ──
+   Verschijnt één keer (na de welkomst, of bij de eerste keer openen na deze update)
+   en is altijd terug te vinden in Profiel. Toont ook de Verklaringen en het venster. */
+var RL_TAAL='nl';
+var RL_TXT={
+  nl:{volgende:'Volgende',stop:'Stoppen',begin:'Begin',label:'Rondleiding',stappen:[
+    {doe:'dash',h:'Welkom in je app',x:'In een paar minuten zie je wat waar staat en wat het betekent. Je kunt altijd stoppen, en je vindt deze rondleiding terug in je profiel.'},
+    {doe:'dash',t:'.kompas-kaart',h:'Je richting',x:'Elke ochtend één richting, uit je nacht en je gevoel. Tik op het woord van je richting voor uitleg. Wat jij voelt, kan de richting afremmen, nooit opjagen.'},
+    {doe:'dash',t:'#rapport-knop',h:'Hoe gaat het met jou?',x:'Vier korte schalen: energie, je hoofd, rust vanbinnen en je nacht. Daarna kies je waar je vandaag naartoe wilt. Eén tik is genoeg, elke extra tik maakt je beeld scherper.'},
+    {doe:'dash',t:'#training-fb|!',h:'Na je training',x:'Na elke training verschijnt hier een kaart: hoe zwaar was het, van 0 tot 10? Zo ziet HRMNY ook wat je horloge mist, zoals de sprintjes bij padel of de spanning van een wedstrijd.'},
+    {doe:'dash',t:'#event-kaart|.icoon-btn[onclick="toonKalender()"]',h:'Jouw agenda',x:'In je agenda zet je je trainingen en belangrijke momenten, zoals een wedstrijd of een reis. HRMNY houdt er rekening mee in je richting.'},
+    {doe:'dash',t:'.nav-btns',h:'Jouw nacht en Jouw ritme',x:'Je metingen van vannacht, en hoe je lichaam de laatste twee weken sprak. Altijd tegenover jezelf, nooit tegenover een ander.'},
+    {doe:'dash',t:'.veritas-knop',h:'Nuda Veritas',x:'Elke dag één eerlijk feit over jou. De kaarten gaan open nadat je hebt gezegd hoe je je voelt.'},
+    {doe:'dash',t:'#causa-link|.verklaring-knop',h:'Verklaring van vandaag',x:'Onder je richting licht HRMNY elke ochtend één verklaring uit die bij jouw dag past. Tik erop om ze te lezen. Via deze knop zie je ze allemaal.'},
+    {doe:'liber',t:'.liber-kop',h:'Verklaringen',x:'Hier staan alle kaarten samen. Ze leggen in gewone taal uit waarom HRMNY werkt zoals het werkt. Ze zijn verdeeld in vijf reeksen. We overlopen ze even.'},
+    {doe:'liber',t:'.liber-reeks@0',h:'Animalia, de dieren',x:'Waarom elke stem een dier heeft: de luiaard (Grounded), het jachtluipaard (Sportief), de olifant (Focus), de adelaar (Peak), de pauw (Relaxatie) en de uil (Shift). Elk dier vertelt hoe die stem naar je dag kijkt.'},
+    {doe:'liber',t:'.liber-reeks@1',h:'Nox, de nacht',x:'Wat HRMNY \'s nachts leest. The Ground: het herstel van je zenuwstelsel. Night Work: je slaap als werk. The Breath: je ademhaling, het vroegste signaal. The Anchor: je vaste slaapuur. The Temple: je slaapkamer. The Rhythm: je innerlijke klok.'},
+    {doe:'liber',t:'.liber-reeks@2',h:'Dies, de dag',x:'Je dag. The Charge: je energie. The Stream: flow. The Window: het beste moment. The Fog: een moe hoofd. The Stillness: te lang stilzitten. Recovery Power: hoe snel je hart tot rust komt. The Silence: een hersteldag.'},
+    {doe:'liber',t:'.liber-reeks@3',h:'Viae, de richtingen',x:'Wat Flow, Build, Recovery en Cautela betekenen. En waarom herstel geen stap terug is, maar het moment waarop je sterker wordt.'},
+    {doe:'liber',t:'.liber-reeks@4',h:'Origo, het begin',x:'Waar HRMNY vandaan komt: de naam, de uilenogen, Sequere Rhythmum, de garage in Kontich, waarom HRMNY geen getallen geeft, waarom je gevoel remt, en Nuda Veritas. Lees je een hele reeks, dan opent er een verborgen kaart.'},
+    {doe:'kaart',t:'.ca-kaart',h:'Zo ziet een kaart eruit',x:'Bovenaan het Wat, in één zin. Dan het Waarom: de uitleg erachter. Soms Hoe we erop kwamen. En onderaan Wist je dat: één verrassend weetje. Eén kaart per dag is genoeg.'},
+    {doe:'noc',t:'#noc-venster-body',h:'Je venster',x:'In Nocturne stel je je venster in: per dag het uur waarop je wil gaan slapen en opstaan. Het is jouw doel, geen regel van buitenaf. HRMNY vergelijkt je echte nachten met jouw venster.'},
+    {doe:'noc',t:'#noc-venster',h:'Elke dag mag anders',x:'Slaap je in het weekend later, stel zaterdag en zondag dan later in. Werk je in ploegen of op wisselende uren, pas je venster per dag aan. HRMNY meet elke nacht tegen het venster van die dag. Zo telt een late zaterdag niet als een mislukte nacht.'},
+    {doe:'noc',t:'#doel-inhoud',h:'Waarom je venster telt',x:'Je lichaam houdt van een vast punt: The Anchor. Hoe kleiner het verschil tussen je week en je weekend, hoe minder je maandag betaalt. Hier zie je je slaapdoelen van de week, en een Nuda Veritas-kaart toont het als je week en weekend te ver uit elkaar liggen.'},
+    {doe:'dash',t:'[onclick="toonProfiel()"]',h:'Profiel',x:'Je stem, de avondcheck en Zo beweeg jij. Hier vind je ook deze rondleiding terug.'},
+    {doe:'dash',h:'Klaar',x:'Meer hoef je niet te weten. HRMNY leert je ritme, jij beslist wat je doet. Sequere Rhythmum.'}
+  ]},
+  pt:{volgende:'Seguinte',stop:'Parar',begin:'Começar',label:'Visita guiada',stappen:[
+    {doe:'dash',h:'Bem-vinda à tua app',x:'Em poucos minutos vês o que está onde e o que significa. Podes parar quando quiseres, e voltas a encontrar esta visita no teu perfil.'},
+    {doe:'dash',t:'.kompas-kaart',h:'A tua direção',x:'Todas as manhãs uma direção, a partir da tua noite e do que sentes. Toca na palavra da tua direção para uma explicação. O que sentes pode travar a direção, nunca acelerá-la.'},
+    {doe:'dash',t:'#rapport-knop',h:'Como estás?',x:'Quatro escalas curtas: energia, a tua cabeça, calma interior e a tua noite. Depois escolhes para onde queres ir hoje. Um toque basta, cada toque a mais torna a tua imagem mais nítida.'},
+    {doe:'dash',t:'#training-fb|!',h:'Depois do treino',x:'Depois de cada treino aparece aqui uma carta: quão pesado foi, de 0 a 10? Assim a HRMNY vê também o que o teu relógio não vê, como os sprints no padel ou a tensão de um jogo.'},
+    {doe:'dash',t:'#event-kaart|.icoon-btn[onclick="toonKalender()"]',h:'A tua agenda',x:'Na tua agenda pões os teus treinos e momentos importantes, como uma prova ou uma viagem. A HRMNY tem-nos em conta na tua direção.'},
+    {doe:'dash',t:'.nav-btns',h:'A tua noite e o teu ritmo',x:'As tuas medições desta noite, e como o teu corpo falou nas últimas duas semanas. Sempre em relação a ti, nunca a outra pessoa.'},
+    {doe:'dash',t:'.veritas-knop',h:'Nuda Veritas',x:'Todos os dias um facto honesto sobre ti. As cartas abrem depois de dizeres como te sentes.'},
+    {doe:'dash',t:'#causa-link|.verklaring-knop',h:'A explicação de hoje',x:'Por baixo da tua direção, a HRMNY destaca todas as manhãs uma explicação que encaixa no teu dia. Toca nela para a ler. Por este botão vês todas.'},
+    {doe:'liber',t:'.liber-kop',h:'Explicações',x:'Aqui estão todas as cartas juntas. Explicam em linguagem simples porque é que a HRMNY funciona como funciona. Estão divididas em cinco séries. Vamos vê-las.'},
+    {doe:'liber',t:'.liber-reeks@0',h:'Animalia, os animais',x:'Porque é que cada voz tem um animal: a preguiça (Grounded), a chita (Sportief), o elefante (Focus), a águia (Peak), o pavão (Relaxatie) e a coruja (Shift). Cada animal conta como essa voz olha para o teu dia.'},
+    {doe:'liber',t:'.liber-reeks@1',h:'Nox, a noite',x:'O que a HRMNY lê durante a noite. The Ground: a recuperação do teu sistema nervoso. Night Work: o teu sono como trabalho. The Breath: a tua respiração, o sinal mais precoce. The Anchor: a tua hora fixa de dormir. The Temple: o teu quarto. The Rhythm: o teu relógio interno.'},
+    {doe:'liber',t:'.liber-reeks@2',h:'Dies, o dia',x:'O teu dia. The Charge: a tua energia. The Stream: flow. The Window: o melhor momento. The Fog: uma cabeça cansada. The Stillness: estar parada tempo demais. Recovery Power: a rapidez com que o coração acalma. The Silence: um dia de recuperação.'},
+    {doe:'liber',t:'.liber-reeks@3',h:'Viae, as direções',x:'O que significam Flow, Build, Recovery e Cautela. E porque é que recuperar não é um passo atrás, mas o momento em que ficas mais forte.'},
+    {doe:'liber',t:'.liber-reeks@4',h:'Origo, a origem',x:'De onde vem a HRMNY: o nome, os olhos de coruja, Sequere Rhythmum, a garagem em Kontich, porque é que a HRMNY não dá números, porque é que o que sentes trava, e Nuda Veritas. Se leres uma série inteira, abre-se uma carta escondida.'},
+    {doe:'kaart',t:'.ca-kaart',h:'Assim é uma carta',x:'Em cima, o quê, numa frase. Depois o porquê: a explicação por trás. Às vezes, como chegámos lá. E em baixo, sabias que: uma curiosidade. Uma carta por dia chega.'},
+    {doe:'noc',t:'#noc-venster-body',h:'A tua janela',x:'No Nocturne defines a tua janela: para cada dia, a hora a que queres ir dormir e acordar. É o teu objetivo, não uma regra de fora. A HRMNY compara as tuas noites reais com a tua janela.'},
+    {doe:'noc',t:'#noc-venster',h:'Cada dia pode ser diferente',x:'Se ao fim de semana dormes mais tarde, define sábado e domingo mais tarde. Se trabalhas por turnos ou em horários variáveis, ajusta a janela dia a dia. A HRMNY mede cada noite com a janela desse dia. Assim um sábado tardio não conta como uma noite falhada.'},
+    {doe:'noc',t:'#doel-inhoud',h:'Porque a tua janela conta',x:'O teu corpo gosta de um ponto fixo: The Anchor. Quanto menor a diferença entre a semana e o fim de semana, menos pagas à segunda-feira. Aqui vês os teus objetivos de sono da semana, e uma carta Nuda Veritas mostra quando a semana e o fim de semana ficam longe demais.'},
+    {doe:'dash',t:'[onclick="toonProfiel()"]',h:'Perfil',x:'A tua voz, o check da noite e É assim que te mexes. Aqui também voltas a encontrar esta visita.'},
+    {doe:'dash',h:'Pronto',x:'Não precisas de saber mais. A HRMNY aprende o teu ritmo, tu decides o que fazes. Sequere Rhythmum.'}
+  ]}
+};
+var RL_I=0,RL_LIJST=[];
+/* schermen die de rondleiding opent */
+var RL_DOE={
+  dash:function(){rlSluitCausa();if(typeof gaNaar==='function')gaNaar(1);else if(typeof toonDashboard==='function')toonDashboard();},
+  liber:function(){if(typeof toonLiber==='function'&&!document.querySelector('#causa.open .liber'))toonLiber();},
+  kaart:function(){if(typeof toonCausaKaart==='function')toonCausaKaart('ground');},
+  noc:function(){rlSluitCausa();if(typeof gaNaar==='function')gaNaar(5);var b=document.getElementById('noc-venster-body');if(b&&b.style.display==='none'&&typeof nocVensterToggle==='function')nocVensterToggle();}
+};
+function rlSluitCausa(){var c=document.getElementById('causa');if(c&&c.classList.contains('open')&&typeof sluitCausa==='function')sluitCausa();}
+function rlKan(s){
+  if(s.doe==='liber'||s.doe==='kaart')return typeof toonLiber==='function'&&!!document.getElementById('causa');
+  if(s.doe==='noc')return !!document.getElementById(s.t.replace('#',''))&&typeof gaNaar==='function';
+  return true;
+}
+function rlZoek(sel){if(!sel)return null;var m=sel.split('@');return m.length>1?document.querySelectorAll(m[0])[+m[1]]:document.querySelector(sel);}
+function rlZichtbaar1(sel){var el=rlZoek(sel);return el&&el.getClientRects().length?el:null;}
+function rlZichtbaar(sel){if(!sel)return null;var d=sel.split('|');for(var i=0;i<d.length;i++){if(d[i]==='!')return 'geen';var el=rlZichtbaar1(d[i]);if(el)return el;}return null;}
+function startRondleiding(handmatig){
+  var T=RL_TXT[RL_TAAL]||RL_TXT.nl;
+  RL_LIJST=T.stappen.filter(rlKan);
+  RL_I=0;
+  if(!document.getElementById('rl-kaart')){
+    var st=document.createElement('style');
+    st.textContent='#rl-kaart{position:fixed;left:12px;right:12px;bottom:84px;z-index:3000;background:#fff;border:1.5px solid #C9A84C;border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(10,20,45,0.25);max-width:460px;margin:0 auto}'+
+      '#rl-kaart .rl-label{font-family:"DM Mono",monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9A84C}'+
+      '#rl-kaart .rl-h{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:#1A2D5A;margin:0.2rem 0 0.35rem}'+
+      '#rl-kaart .rl-x{font-size:0.86rem;color:#1A2D5A;line-height:1.55;max-height:38vh;overflow-y:auto}'+
+      '#rl-kaart .rl-acties{display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem;gap:0.5rem}'+
+      '#rl-kaart .rl-bol{display:flex;gap:0.2rem;flex-wrap:wrap}#rl-kaart .rl-bol i{width:5px;height:5px;border-radius:50%;background:rgba(26,45,90,0.15)}#rl-kaart .rl-bol i.aan{background:#C9A84C}'+
+      '#rl-kaart button{border:0;cursor:pointer;font-size:0.84rem}#rl-kaart .rl-stop{background:none;color:#6B7A9E;text-decoration:underline}#rl-kaart .rl-verder{background:#1A2D5A;color:#fff;border-radius:10px;padding:0.5rem 1rem;font-weight:600;white-space:nowrap}'+
+      '.rl-doel{position:relative;z-index:1500;box-shadow:0 0 0 3px #C9A84C,0 0 0 9999px rgba(10,20,45,0.45)!important;border-radius:16px;transition:box-shadow 0.3s;scroll-margin-top:70px}'+
+      '#causa .rl-doel{box-shadow:0 0 0 3px #C9A84C!important}'+
+      '#rl-scherm{position:fixed;inset:0;z-index:1400;background:rgba(10,20,45,0.45)}';
+    document.head.appendChild(st);
+    var k=document.createElement('div');k.id='rl-kaart';k.setAttribute('role','dialog');document.body.appendChild(k);
+  }
+  document.getElementById('rl-kaart').style.display='block';
+  rlToon();
+}
+function rlOpruimen(){document.querySelectorAll('.rl-doel').forEach(function(x){x.classList.remove('rl-doel');});var sc=document.getElementById('rl-scherm');if(sc)sc.remove();}
+function rlToon(){
+  var T=RL_TXT[RL_TAAL]||RL_TXT.nl,s=RL_LIJST[RL_I],k=document.getElementById('rl-kaart');
+  rlOpruimen();
+  try{if(s.doe&&RL_DOE[s.doe])RL_DOE[s.doe]();}catch(e){}
+  var el=s.t?rlZichtbaar(s.t):null;if(el==='geen'){el=null;var zonder=true;}
+  /* een stap waarvan het deel er vandaag niet staat, slaan we stil over */
+  if(s.t&&!el&&!zonder){if(RL_I<RL_LIJST.length-1){RL_LIJST.splice(RL_I,1);rlToon();return;}}
+  if(el){
+    var vak=el.closest('.noc-card')||el;
+    if(s.t==='#noc-venster')vak=el;
+    vak.classList.add('rl-doel');
+    try{vak.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){vak.scrollIntoView(true);}
+  }
+  else if(!document.querySelector('#causa.open')){var sc=document.createElement('div');sc.id='rl-scherm';document.body.appendChild(sc);}
+  var laatste=RL_I===RL_LIJST.length-1,bol='';
+  for(var i=0;i<RL_LIJST.length;i++)bol+='<i class="'+(i<=RL_I?'aan':'')+'"></i>';
+  k.innerHTML='<div class="rl-label">'+T.label+' · '+(RL_I+1)+'/'+RL_LIJST.length+'</div><div class="rl-h">'+s.h+'</div><div class="rl-x">'+s.x+'</div>'+
+    '<div class="rl-acties"><div class="rl-bol">'+bol+'</div><div>'+(laatste?'':'<button type="button" class="rl-stop" id="rl-stop">'+T.stop+'</button> ')+'<button type="button" class="rl-verder" id="rl-verder">'+(laatste?T.begin:T.volgende)+'</button></div></div>';
+  document.getElementById('rl-verder').onclick=function(){if(laatste)rlStop();else{RL_I++;rlToon();}};
+  var sp=document.getElementById('rl-stop');if(sp)sp.onclick=rlStop;
+}
+function rlStop(){
+  rlOpruimen();var k=document.getElementById('rl-kaart');if(k)k.style.display='none';
+  schrijf('hrmny_rondleiding_v2',vandaagStr());
+  try{RL_DOE.dash();}catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 /* ── START ── */
 initVragen();
+initSchalen();
 initTrainingChips();
 document.querySelectorAll('#kal-duur .chip').forEach(function(c){c.onclick=function(){var w=c.getAttribute('data-w');EDIT_DUUR=(EDIT_DUUR===w)?'':w;document.querySelectorAll('#kal-duur .chip').forEach(function(x){x.classList.toggle('actief',x.getAttribute('data-w')===EDIT_DUUR);});};});
 (function(){
@@ -2263,11 +2719,13 @@ function welkomStap(n){
   if(n===5)document.querySelectorAll('#welkom .wk-stap[data-stap="5"] .wk-klein').forEach(function(x){if(typeof voegTooltipsToe==='function')voegTooltipsToe(x);});
 }
 function sluitWelkom(){
+  setTimeout(function(){if(!lees('hrmny_rondleiding_v2'))startRondleiding();},900);
   schrijf('hrmny_welkom','1');document.getElementById('welkom').classList.remove('open');
   try{tekenModi('profiel-modus-rij','profiel-modus-hint');}catch(e){}
   toonDashboard();
 }
 if(WELKOM_TONEN&&!lees('hrmny_welkom'))toonWelkom();
+else if(!lees('hrmny_rondleiding_v2'))setTimeout(function(){startRondleiding();},1500);
 
 /* ── NUDA VERITAS: één eerlijke waarheid per dag ── */
 function vGem(k,van,tot){var v=reeksWaarden(k,van,tot);return v.length>=3?gemiddelde(v):null;}

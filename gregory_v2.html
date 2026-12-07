@@ -494,6 +494,7 @@ html,body{background-color:var(--cream)}
 .extra-rij{display:none;margin-top:0.5rem}
 .extra-rij.open{display:block}
 .doel-rij .chip{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;border-radius:12px;width:100%}
+.doel-rij .chip.actief,.doel-rij .chip.actief:hover{background:var(--navy);border-color:var(--navy);color:var(--white)}
 .doel-rij .chip small{font-weight:400;font-size:0.72rem;opacity:0.8;margin-top:0.1rem}
 details.meer-vertellen{margin-top:0.4rem;border-top:1px solid var(--border);padding-top:0.7rem}
 details.meer-vertellen>summary{cursor:pointer;font-size:0.86rem;font-weight:600;color:var(--navy);margin-bottom:0.8rem;list-style:none}
@@ -1051,6 +1052,7 @@ body{padding-bottom:80px}
       </div>
       <button class="liber-knop" type="button" onclick="toonLiber()"><div><b>Verklaringen</b><span id="pv-liber">Alle kaarten</span></div><div style="color:#C9A84C;font-size:1.2rem">&rsaquo;</div></button>
       <div class="profiel-rij"><label for="pv-avondzin" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-avondzin" onchange="zetAvondzin(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">The Vesper</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Je avondzin rond je slaapuur. Eén zin over The Quarter, het kwartier voor je gewone bedtijd, als je de app &#39;s avonds opent.</span></span></label></div>
+      <button class="nav-btn" type="button" onclick="startRondleiding(true)" style="margin:0.4rem 0 0.2rem">Rondleiding opnieuw bekijken <span class="pijl">&rsaquo;</span></button>
       <div class="profiel-rij"><label for="pv-avondcheck" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-avondcheck" onchange="zetAvondcheck(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">Avondcheck</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Vanaf 18u twee korte schalen: energie en rust. Vangt wat pas later op de dag komt. Telt mee voor morgen.</span></span></label></div>
       <div class="profiel-rij" style="flex-direction:column;align-items:stretch"><div class="profiel-rij-label" style="margin-bottom:0.3rem">Zo beweeg jij</div><div style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;margin-bottom:0.5rem" id="pv-beweging"></div><div class="chip-rij" id="pv-families"></div><div class="hint zichtbaar" style="font-style:normal;color:var(--text-muted)" id="pv-beweging-hint"></div></div>
       <div class="profiel-rij"><label for="pv-runlens" style="display:flex;gap:0.7rem;align-items:flex-start;cursor:pointer"><input type="checkbox" id="pv-runlens" onchange="zetRunLens(this.checked)" style="margin-top:0.25rem;accent-color:#1A2D5A"><span><span class="profiel-rij-label">HRMNY voor lopers</span><br><span style="font-size:0.84rem;color:var(--text-muted);line-height:1.5">Vertaalt je richting van vandaag naar één loopkeuze: rust, korter, hetzelfde, langer of sneller. Geen schema, nooit twee tegelijk.</span></span></label></div>
@@ -2655,6 +2657,124 @@ function tekenBewegingInstelling(){
   var au=document.getElementById('pv-beweging-auto');if(au)au.onclick=function(ev){ev.preventDefault();wis('hrmny_beweging_eigen');tekenBewegingInstelling();};
 }
 
+/* ── RONDLEIDING (07/12/2026): een rondleiding door de app ──
+   Verschijnt één keer (na de welkomst, of bij de eerste keer openen na deze update)
+   en is altijd terug te vinden in Profiel. Toont ook de Verklaringen en het venster. */
+var RL_TAAL='nl';
+var RL_TXT={
+  nl:{volgende:'Volgende',stop:'Stoppen',begin:'Begin',label:'Rondleiding',stappen:[
+    {doe:'dash',h:'Welkom in je app',x:'In een paar minuten zie je wat waar staat en wat het betekent. Je kunt altijd stoppen, en je vindt deze rondleiding terug in je profiel.'},
+    {doe:'dash',t:'.kompas-kaart',h:'Je richting',x:'Elke ochtend één richting, uit je nacht en je gevoel. Tik op het woord van je richting voor uitleg. Wat jij voelt, kan de richting afremmen, nooit opjagen.'},
+    {doe:'dash',t:'#rapport-knop',h:'Hoe gaat het met jou?',x:'Vier korte schalen: energie, je hoofd, rust vanbinnen en je nacht. Daarna kies je waar je vandaag naartoe wilt. Eén tik is genoeg, elke extra tik maakt je beeld scherper.'},
+    {doe:'dash',t:'#training-fb|!',h:'Na je training',x:'Na elke training verschijnt hier een kaart: hoe zwaar was het, van 0 tot 10? Zo ziet HRMNY ook wat je horloge mist, zoals de sprintjes bij padel of de spanning van een wedstrijd.'},
+    {doe:'dash',t:'#event-kaart|.icoon-btn[onclick="toonKalender()"]',h:'Jouw agenda',x:'In je agenda zet je je trainingen en belangrijke momenten, zoals een wedstrijd of een reis. HRMNY houdt er rekening mee in je richting.'},
+    {doe:'dash',t:'.nav-btns',h:'Jouw nacht en Jouw ritme',x:'Je metingen van vannacht, en hoe je lichaam de laatste twee weken sprak. Altijd tegenover jezelf, nooit tegenover een ander.'},
+    {doe:'dash',t:'.veritas-knop',h:'Nuda Veritas',x:'Elke dag één eerlijk feit over jou. De kaarten gaan open nadat je hebt gezegd hoe je je voelt.'},
+    {doe:'dash',t:'#causa-link|.verklaring-knop',h:'Verklaring van vandaag',x:'Onder je richting licht HRMNY elke ochtend één verklaring uit die bij jouw dag past. Tik erop om ze te lezen. Via deze knop zie je ze allemaal.'},
+    {doe:'liber',t:'.liber-kop',h:'Verklaringen',x:'Hier staan alle kaarten samen. Ze leggen in gewone taal uit waarom HRMNY werkt zoals het werkt. Ze zijn verdeeld in vijf reeksen. We overlopen ze even.'},
+    {doe:'liber',t:'.liber-reeks@0',h:'Animalia, de dieren',x:'Waarom elke stem een dier heeft: de luiaard (Grounded), het jachtluipaard (Sportief), de olifant (Focus), de adelaar (Peak), de pauw (Relaxatie) en de uil (Shift). Elk dier vertelt hoe die stem naar je dag kijkt.'},
+    {doe:'liber',t:'.liber-reeks@1',h:'Nox, de nacht',x:'Wat HRMNY \'s nachts leest. The Ground: het herstel van je zenuwstelsel. Night Work: je slaap als werk. The Breath: je ademhaling, het vroegste signaal. The Anchor: je vaste slaapuur. The Temple: je slaapkamer. The Rhythm: je innerlijke klok.'},
+    {doe:'liber',t:'.liber-reeks@2',h:'Dies, de dag',x:'Je dag. The Charge: je energie. The Stream: flow. The Window: het beste moment. The Fog: een moe hoofd. The Stillness: te lang stilzitten. Recovery Power: hoe snel je hart tot rust komt. The Silence: een hersteldag.'},
+    {doe:'liber',t:'.liber-reeks@3',h:'Viae, de richtingen',x:'Wat Flow, Build, Recovery en Cautela betekenen. En waarom herstel geen stap terug is, maar het moment waarop je sterker wordt.'},
+    {doe:'liber',t:'.liber-reeks@4',h:'Origo, het begin',x:'Waar HRMNY vandaan komt: de naam, de uilenogen, Sequere Rhythmum, de garage in Kontich, waarom HRMNY geen getallen geeft, waarom je gevoel remt, en Nuda Veritas. Lees je een hele reeks, dan opent er een verborgen kaart.'},
+    {doe:'kaart',t:'.ca-kaart',h:'Zo ziet een kaart eruit',x:'Bovenaan het Wat, in één zin. Dan het Waarom: de uitleg erachter. Soms Hoe we erop kwamen. En onderaan Wist je dat: één verrassend weetje. Eén kaart per dag is genoeg.'},
+    {doe:'noc',t:'#noc-venster-body',h:'Je venster',x:'In Nocturne stel je je venster in: per dag het uur waarop je wil gaan slapen en opstaan. Het is jouw doel, geen regel van buitenaf. HRMNY vergelijkt je echte nachten met jouw venster.'},
+    {doe:'noc',t:'#noc-venster',h:'Elke dag mag anders',x:'Slaap je in het weekend later, stel zaterdag en zondag dan later in. Werk je in ploegen of op wisselende uren, pas je venster per dag aan. HRMNY meet elke nacht tegen het venster van die dag. Zo telt een late zaterdag niet als een mislukte nacht.'},
+    {doe:'noc',t:'#doel-inhoud',h:'Waarom je venster telt',x:'Je lichaam houdt van een vast punt: The Anchor. Hoe kleiner het verschil tussen je week en je weekend, hoe minder je maandag betaalt. Hier zie je je slaapdoelen van de week, en een Nuda Veritas-kaart toont het als je week en weekend te ver uit elkaar liggen.'},
+    {doe:'dash',t:'[onclick="toonProfiel()"]',h:'Profiel',x:'Je stem, de avondcheck en Zo beweeg jij. Hier vind je ook deze rondleiding terug.'},
+    {doe:'dash',h:'Klaar',x:'Meer hoef je niet te weten. HRMNY leert je ritme, jij beslist wat je doet. Sequere Rhythmum.'}
+  ]},
+  pt:{volgende:'Seguinte',stop:'Parar',begin:'Começar',label:'Visita guiada',stappen:[
+    {doe:'dash',h:'Bem-vinda à tua app',x:'Em poucos minutos vês o que está onde e o que significa. Podes parar quando quiseres, e voltas a encontrar esta visita no teu perfil.'},
+    {doe:'dash',t:'.kompas-kaart',h:'A tua direção',x:'Todas as manhãs uma direção, a partir da tua noite e do que sentes. Toca na palavra da tua direção para uma explicação. O que sentes pode travar a direção, nunca acelerá-la.'},
+    {doe:'dash',t:'#rapport-knop',h:'Como estás?',x:'Quatro escalas curtas: energia, a tua cabeça, calma interior e a tua noite. Depois escolhes para onde queres ir hoje. Um toque basta, cada toque a mais torna a tua imagem mais nítida.'},
+    {doe:'dash',t:'#training-fb|!',h:'Depois do treino',x:'Depois de cada treino aparece aqui uma carta: quão pesado foi, de 0 a 10? Assim a HRMNY vê também o que o teu relógio não vê, como os sprints no padel ou a tensão de um jogo.'},
+    {doe:'dash',t:'#event-kaart|.icoon-btn[onclick="toonKalender()"]',h:'A tua agenda',x:'Na tua agenda pões os teus treinos e momentos importantes, como uma prova ou uma viagem. A HRMNY tem-nos em conta na tua direção.'},
+    {doe:'dash',t:'.nav-btns',h:'A tua noite e o teu ritmo',x:'As tuas medições desta noite, e como o teu corpo falou nas últimas duas semanas. Sempre em relação a ti, nunca a outra pessoa.'},
+    {doe:'dash',t:'.veritas-knop',h:'Nuda Veritas',x:'Todos os dias um facto honesto sobre ti. As cartas abrem depois de dizeres como te sentes.'},
+    {doe:'dash',t:'#causa-link|.verklaring-knop',h:'A explicação de hoje',x:'Por baixo da tua direção, a HRMNY destaca todas as manhãs uma explicação que encaixa no teu dia. Toca nela para a ler. Por este botão vês todas.'},
+    {doe:'liber',t:'.liber-kop',h:'Explicações',x:'Aqui estão todas as cartas juntas. Explicam em linguagem simples porque é que a HRMNY funciona como funciona. Estão divididas em cinco séries. Vamos vê-las.'},
+    {doe:'liber',t:'.liber-reeks@0',h:'Animalia, os animais',x:'Porque é que cada voz tem um animal: a preguiça (Grounded), a chita (Sportief), o elefante (Focus), a águia (Peak), o pavão (Relaxatie) e a coruja (Shift). Cada animal conta como essa voz olha para o teu dia.'},
+    {doe:'liber',t:'.liber-reeks@1',h:'Nox, a noite',x:'O que a HRMNY lê durante a noite. The Ground: a recuperação do teu sistema nervoso. Night Work: o teu sono como trabalho. The Breath: a tua respiração, o sinal mais precoce. The Anchor: a tua hora fixa de dormir. The Temple: o teu quarto. The Rhythm: o teu relógio interno.'},
+    {doe:'liber',t:'.liber-reeks@2',h:'Dies, o dia',x:'O teu dia. The Charge: a tua energia. The Stream: flow. The Window: o melhor momento. The Fog: uma cabeça cansada. The Stillness: estar parada tempo demais. Recovery Power: a rapidez com que o coração acalma. The Silence: um dia de recuperação.'},
+    {doe:'liber',t:'.liber-reeks@3',h:'Viae, as direções',x:'O que significam Flow, Build, Recovery e Cautela. E porque é que recuperar não é um passo atrás, mas o momento em que ficas mais forte.'},
+    {doe:'liber',t:'.liber-reeks@4',h:'Origo, a origem',x:'De onde vem a HRMNY: o nome, os olhos de coruja, Sequere Rhythmum, a garagem em Kontich, porque é que a HRMNY não dá números, porque é que o que sentes trava, e Nuda Veritas. Se leres uma série inteira, abre-se uma carta escondida.'},
+    {doe:'kaart',t:'.ca-kaart',h:'Assim é uma carta',x:'Em cima, o quê, numa frase. Depois o porquê: a explicação por trás. Às vezes, como chegámos lá. E em baixo, sabias que: uma curiosidade. Uma carta por dia chega.'},
+    {doe:'noc',t:'#noc-venster-body',h:'A tua janela',x:'No Nocturne defines a tua janela: para cada dia, a hora a que queres ir dormir e acordar. É o teu objetivo, não uma regra de fora. A HRMNY compara as tuas noites reais com a tua janela.'},
+    {doe:'noc',t:'#noc-venster',h:'Cada dia pode ser diferente',x:'Se ao fim de semana dormes mais tarde, define sábado e domingo mais tarde. Se trabalhas por turnos ou em horários variáveis, ajusta a janela dia a dia. A HRMNY mede cada noite com a janela desse dia. Assim um sábado tardio não conta como uma noite falhada.'},
+    {doe:'noc',t:'#doel-inhoud',h:'Porque a tua janela conta',x:'O teu corpo gosta de um ponto fixo: The Anchor. Quanto menor a diferença entre a semana e o fim de semana, menos pagas à segunda-feira. Aqui vês os teus objetivos de sono da semana, e uma carta Nuda Veritas mostra quando a semana e o fim de semana ficam longe demais.'},
+    {doe:'dash',t:'[onclick="toonProfiel()"]',h:'Perfil',x:'A tua voz, o check da noite e É assim que te mexes. Aqui também voltas a encontrar esta visita.'},
+    {doe:'dash',h:'Pronto',x:'Não precisas de saber mais. A HRMNY aprende o teu ritmo, tu decides o que fazes. Sequere Rhythmum.'}
+  ]}
+};
+var RL_I=0,RL_LIJST=[];
+/* schermen die de rondleiding opent */
+var RL_DOE={
+  dash:function(){rlSluitCausa();if(typeof gaNaar==='function')gaNaar(1);else if(typeof toonDashboard==='function')toonDashboard();},
+  liber:function(){if(typeof toonLiber==='function'&&!document.querySelector('#causa.open .liber'))toonLiber();},
+  kaart:function(){if(typeof toonCausaKaart==='function')toonCausaKaart('ground');},
+  noc:function(){rlSluitCausa();if(typeof gaNaar==='function')gaNaar(5);var b=document.getElementById('noc-venster-body');if(b&&b.style.display==='none'&&typeof nocVensterToggle==='function')nocVensterToggle();}
+};
+function rlSluitCausa(){var c=document.getElementById('causa');if(c&&c.classList.contains('open')&&typeof sluitCausa==='function')sluitCausa();}
+function rlKan(s){
+  if(s.doe==='liber'||s.doe==='kaart')return typeof toonLiber==='function'&&!!document.getElementById('causa');
+  if(s.doe==='noc')return !!document.getElementById(s.t.replace('#',''))&&typeof gaNaar==='function';
+  return true;
+}
+function rlZoek(sel){if(!sel)return null;var m=sel.split('@');return m.length>1?document.querySelectorAll(m[0])[+m[1]]:document.querySelector(sel);}
+function rlZichtbaar1(sel){var el=rlZoek(sel);return el&&el.getClientRects().length?el:null;}
+function rlZichtbaar(sel){if(!sel)return null;var d=sel.split('|');for(var i=0;i<d.length;i++){if(d[i]==='!')return 'geen';var el=rlZichtbaar1(d[i]);if(el)return el;}return null;}
+function startRondleiding(handmatig){
+  var T=RL_TXT[RL_TAAL]||RL_TXT.nl;
+  RL_LIJST=T.stappen.filter(rlKan);
+  RL_I=0;
+  if(!document.getElementById('rl-kaart')){
+    var st=document.createElement('style');
+    st.textContent='#rl-kaart{position:fixed;left:12px;right:12px;bottom:84px;z-index:3000;background:#fff;border:1.5px solid #C9A84C;border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 30px rgba(10,20,45,0.25);max-width:460px;margin:0 auto}'+
+      '#rl-kaart .rl-label{font-family:"DM Mono",monospace;font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:#C9A84C}'+
+      '#rl-kaart .rl-h{font-family:"Cormorant Garamond",serif;font-size:1.2rem;color:#1A2D5A;margin:0.2rem 0 0.35rem}'+
+      '#rl-kaart .rl-x{font-size:0.86rem;color:#1A2D5A;line-height:1.55;max-height:38vh;overflow-y:auto}'+
+      '#rl-kaart .rl-acties{display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem;gap:0.5rem}'+
+      '#rl-kaart .rl-bol{display:flex;gap:0.2rem;flex-wrap:wrap}#rl-kaart .rl-bol i{width:5px;height:5px;border-radius:50%;background:rgba(26,45,90,0.15)}#rl-kaart .rl-bol i.aan{background:#C9A84C}'+
+      '#rl-kaart button{border:0;cursor:pointer;font-size:0.84rem}#rl-kaart .rl-stop{background:none;color:#6B7A9E;text-decoration:underline}#rl-kaart .rl-verder{background:#1A2D5A;color:#fff;border-radius:10px;padding:0.5rem 1rem;font-weight:600;white-space:nowrap}'+
+      '.rl-doel{position:relative;z-index:1500;box-shadow:0 0 0 3px #C9A84C,0 0 0 9999px rgba(10,20,45,0.45)!important;border-radius:16px;transition:box-shadow 0.3s;scroll-margin-top:70px}'+
+      '#causa .rl-doel{box-shadow:0 0 0 3px #C9A84C!important}'+
+      '#rl-scherm{position:fixed;inset:0;z-index:1400;background:rgba(10,20,45,0.45)}';
+    document.head.appendChild(st);
+    var k=document.createElement('div');k.id='rl-kaart';k.setAttribute('role','dialog');document.body.appendChild(k);
+  }
+  document.getElementById('rl-kaart').style.display='block';
+  rlToon();
+}
+function rlOpruimen(){document.querySelectorAll('.rl-doel').forEach(function(x){x.classList.remove('rl-doel');});var sc=document.getElementById('rl-scherm');if(sc)sc.remove();}
+function rlToon(){
+  var T=RL_TXT[RL_TAAL]||RL_TXT.nl,s=RL_LIJST[RL_I],k=document.getElementById('rl-kaart');
+  rlOpruimen();
+  try{if(s.doe&&RL_DOE[s.doe])RL_DOE[s.doe]();}catch(e){}
+  var el=s.t?rlZichtbaar(s.t):null;if(el==='geen'){el=null;var zonder=true;}
+  /* een stap waarvan het deel er vandaag niet staat, slaan we stil over */
+  if(s.t&&!el&&!zonder){if(RL_I<RL_LIJST.length-1){RL_LIJST.splice(RL_I,1);rlToon();return;}}
+  if(el){
+    var vak=el.closest('.noc-card')||el;
+    if(s.t==='#noc-venster')vak=el;
+    vak.classList.add('rl-doel');
+    try{vak.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){vak.scrollIntoView(true);}
+  }
+  else if(!document.querySelector('#causa.open')){var sc=document.createElement('div');sc.id='rl-scherm';document.body.appendChild(sc);}
+  var laatste=RL_I===RL_LIJST.length-1,bol='';
+  for(var i=0;i<RL_LIJST.length;i++)bol+='<i class="'+(i<=RL_I?'aan':'')+'"></i>';
+  k.innerHTML='<div class="rl-label">'+T.label+' · '+(RL_I+1)+'/'+RL_LIJST.length+'</div><div class="rl-h">'+s.h+'</div><div class="rl-x">'+s.x+'</div>'+
+    '<div class="rl-acties"><div class="rl-bol">'+bol+'</div><div>'+(laatste?'':'<button type="button" class="rl-stop" id="rl-stop">'+T.stop+'</button> ')+'<button type="button" class="rl-verder" id="rl-verder">'+(laatste?T.begin:T.volgende)+'</button></div></div>';
+  document.getElementById('rl-verder').onclick=function(){if(laatste)rlStop();else{RL_I++;rlToon();}};
+  var sp=document.getElementById('rl-stop');if(sp)sp.onclick=rlStop;
+}
+function rlStop(){
+  rlOpruimen();var k=document.getElementById('rl-kaart');if(k)k.style.display='none';
+  schrijf('hrmny_rondleiding_v2',vandaagStr());
+  try{RL_DOE.dash();}catch(e){}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
 /* ── START ── */
 initVragen();
 initSchalen();
@@ -2720,11 +2840,13 @@ function welkomStap(n){
   if(n===5)document.querySelectorAll('#welkom .wk-stap[data-stap="5"] .wk-klein').forEach(function(x){if(typeof voegTooltipsToe==='function')voegTooltipsToe(x);});
 }
 function sluitWelkom(){
+  setTimeout(function(){if(!lees('hrmny_rondleiding_v2'))startRondleiding();},900);
   schrijf('hrmny_welkom','1');document.getElementById('welkom').classList.remove('open');
   try{tekenModi('profiel-modus-rij','profiel-modus-hint');}catch(e){}
   toonDashboard();
 }
 if(WELKOM_TONEN&&!lees('hrmny_welkom'))toonWelkom();
+else if(!lees('hrmny_rondleiding_v2'))setTimeout(function(){startRondleiding();},1500);
 
 /* ── NUDA VERITAS: één eerlijke waarheid per dag ── */
 function vGem(k,van,tot){var v=reeksWaarden(k,van,tot);return v.length>=3?gemiddelde(v):null;}
